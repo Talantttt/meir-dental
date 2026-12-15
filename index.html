@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Meir Dental — сайт и автоматизация</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Демо сайта стоматологии: онлайн-запись, автоматизация, прайс и админ-панель.">
+<meta name="description" content="Демо сайта стоматологии: онлайн-запись, WhatsApp, интеграции, админ-панель и прайс.">
 <meta property="og:title" content="Meir Dental — сайт и автоматизация">
 <meta property="og:description" content="Демо сайта, автоматизация записи, прайс и админ-панель.">
 <meta property="og:type" content="website">
@@ -18,12 +18,11 @@ body{margin:0;font-family:'Manrope',system-ui,sans-serif;color:#161C2E;backgroun
 a{color:#2F4FA3}a:hover{color:#233C80}
 input[type=range]{width:100%;accent-color:#2F4FA3}
 th,td{text-align:left;padding:12px 14px;border-bottom:1px solid #E6ECEA;vertical-align:top}
-.view-admin th,.view-admin td{white-space:nowrap;vertical-align:middle}
 #nav{position:sticky;top:0;z-index:10;background:#1B2340;color:#CFE0EA}
-#nav .in{max-width:1240px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+#nav .in{max-width:1320px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
 #nav b{color:#fff;font-size:15px;margin-right:auto}
 #nav .tabs{display:flex;gap:6px;overflow-x:auto;max-width:100%}
-#nav button{flex:none;min-height:44px;padding:10px 16px;border-radius:10px;border:1px solid #3A4569;background:transparent;color:#CFE0EA;font:600 15px 'Manrope',system-ui,sans-serif;cursor:pointer}
+#nav button{flex:none;min-height:44px;padding:10px 13px;border-radius:10px;border:1px solid #3A4569;background:transparent;color:#CFE0EA;font:600 15px 'Manrope',system-ui,sans-serif;cursor:pointer}
 #nav button[aria-current=page]{background:#fff;color:#1B2340;border-color:#fff}
 #nav button:focus-visible{outline:3px solid #B4C6F5;outline-offset:2px}
 #foot{text-align:center;font-size:13px;color:#55656A;padding:20px 16px 32px}
@@ -34,8 +33,8 @@ th,td{text-align:left;padding:12px 14px;border-bottom:1px solid #E6ECEA;vertical
 .docs{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 #nav .in{padding:8px 12px}
 #nav b{font-size:14px}
-#nav .tabs{display:grid;grid-template-columns:1fr 1fr;width:100%;overflow:visible}
-#nav button{padding:8px 6px;font-size:14px}
+#nav .tabs{width:100%}
+#nav button{padding:8px 12px;font-size:14px}
 #nav .l{display:none}#nav .s{display:inline}
 #app section[id]{scroll-margin-top:140px}
 #app h1{font-size:32px!important;line-height:1.15!important}
@@ -46,18 +45,147 @@ th,td{text-align:left;padding:12px 14px;border-bottom:1px solid #E6ECEA;vertical
 .view-site header nav a{padding:8px 0}
 .view-site #booking>div{padding:28px 20px!important;border-radius:20px!important;gap:24px!important}
 .view-site #booking>div>*{flex-basis:100%!important}
-.view-admin aside{flex:1 1 100%!important;flex-direction:row!important;overflow-x:auto;align-items:center;padding:10px 12px!important}
-.view-admin aside>*{flex:none;margin:0!important;padding:10px 12px!important}
-.view-admin main{padding:20px 12px!important}
-.view-admin main section{flex-basis:100%!important}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* ===== demo: live / integrations / admin ===== */
+.md{max-width:1320px;margin:0 auto;padding:20px 16px 48px}
+.md h1{font-size:30px;line-height:1.15;font-weight:800;margin:0 0 6px;letter-spacing:-.01em}
+.md h2{font-size:24px;line-height:1.2;font-weight:800;margin:0 0 6px}
+.md h3{font-size:17px;font-weight:800;margin:0 0 6px}
+.md p{margin:0;line-height:1.55;color:#44545A}
+.md .mut{color:#55656A;font-size:14px;line-height:1.5}
+.card{background:#fff;border:1px solid #E2E8E6;border-radius:16px;padding:18px}
+.btn{min-height:44px;padding:10px 16px;border-radius:10px;border:1px solid #2F4FA3;background:#fff;color:#2F4FA3;font:700 15px 'Manrope',system-ui,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center}
+.btn:hover{background:#EEF2FB}.btn.p{background:#2F4FA3;color:#fff}.btn.p:hover{background:#233C80;color:#fff}
+.btn.sm{min-height:38px;padding:7px 12px;font-size:14px}.btn[disabled]{opacity:.55;cursor:default}
+.btn.q{border-color:#CBD5D2;color:#161C2E}
+:is(.btn,.seg button,.day,.tm,.wb,.side button,.node,.ph button,.sw,.tp):focus-visible,.md :is(input,select,textarea):focus-visible{outline:3px solid #7F9BE6;outline-offset:2px}
+.seg{display:inline-flex;background:#E6ECEA;border-radius:11px;padding:3px;gap:2px;max-width:100%;overflow-x:auto}
+.seg button{flex:none;min-height:38px;border:0;background:transparent;border-radius:9px;padding:6px 13px;font:600 14px 'Manrope',system-ui,sans-serif;color:#3B474C;cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:#161C2E;font-weight:800;box-shadow:0 1px 3px #161c2e26}
+.pill{display:inline-block;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}
+/* live */
+.lv-top{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.lv-top .g{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.lv-top .lb{font-size:13px;font-weight:700;color:#55656A}
+.dir{background:#1B2340;color:#fff;border-radius:16px;padding:12px 14px 12px 18px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 18px;align-items:center;margin-bottom:16px}
+.dir .clk b{display:block;font-size:24px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.dir .clk span{font-size:13px;color:#B9CAD6}
+.dir .say{font-size:15px;line-height:1.45;color:#E3EEF3;min-height:44px;display:flex;align-items:center}
+.dir .do{display:flex;gap:8px;align-items:center}
+.dir .btn.p{background:#fff;color:#1B2340;border-color:#fff;max-width:290px}
+.dir .btn.p:hover{background:#DCE5FB}
+.dir .btn.g{background:transparent;color:#CFE0EA;border-color:#4A5680}.dir .btn.g:hover{background:#2C3657}
+.stage{display:grid;grid-template-columns:320px minmax(0,1fr) 320px;gap:18px;align-items:start}
+.col-h{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;margin-bottom:6px;font-weight:800;font-size:15px}
+.ph{background:#161C2E;border-radius:34px;padding:9px;height:590px;display:flex}
+.scr{flex:1;min-width:0;border-radius:26px;overflow:hidden;display:flex;flex-direction:column;background:#fff;position:relative}
+.wa-h{background:#1F5D50;color:#fff;padding:12px 16px;display:flex;gap:10px;align-items:center}
+.wa-h i{flex:none;width:36px;height:36px;border-radius:50%;background:#CFE7DF;color:#1F5D50;display:grid;place-items:center;font:800 14px 'Manrope',system-ui,sans-serif}
+.wa-h b{display:block;font-size:15px;line-height:1.2}.wa-h span{font-size:12px;color:#CFE7DF}
+.wa-b{flex:1;overflow-y:auto;background:#ECE7DF;padding:12px 10px;display:flex;flex-direction:column;gap:7px;overscroll-behavior:contain}
+.dt{align-self:center;background:#fff;border-radius:8px;font-size:12px;font-weight:600;color:#55656A;padding:3px 10px}
+.b{max-width:88%;background:#fff;border-radius:4px 12px 12px 12px;padding:8px 10px 5px;font-size:14px;line-height:1.42;white-space:pre-wrap;overflow-wrap:anywhere;align-self:flex-start}
+.b.me{align-self:flex-end;background:#D6F3CF;border-radius:12px 4px 12px 12px}
+.b small{display:block;text-align:right;font-size:11px;color:#5E6B66;margin-top:2px}
+.b a{font-weight:700}
+.b .who{display:block;font-size:12px;font-weight:800;color:#2F4FA3;margin-bottom:2px}
+.wbs{align-self:flex-start;width:88%;display:flex;flex-direction:column;gap:4px;margin-top:-3px}
+.wb{min-height:40px;border:0;border-radius:10px;background:#fff;color:#1F6B5B;font:700 14px 'Manrope',system-ui,sans-serif;cursor:pointer;padding:6px 10px}
+.wb:not([disabled]):hover{background:#E8F5F1}.wb[disabled]{color:#7B8985;cursor:default}
+.hot{animation:hot 1.5s ease-in-out infinite}
+@keyframes hot{50%{box-shadow:0 0 0 5px #2f4fa340}}
+.new{animation:pop .28s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.wa-i{display:flex;gap:6px;padding:8px;background:#F4F1EC}
+.wa-i input{flex:1;min-width:0;border:1px solid #D5D0C8;border-radius:20px;padding:9px 14px;font:500 15px 'Manrope',system-ui,sans-serif;background:#fff;color:#161C2E}
+.wa-i button{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:#1F5D50;color:#fff;font-size:18px;cursor:pointer}
+.empty{margin:auto;text-align:center;color:#55656A;font-size:14px;line-height:1.5;padding:20px}
+.st-h{padding:13px 16px;border-bottom:1px solid #E2E8E6;font-weight:800;font-size:15px;display:flex;justify-content:space-between}
+.st-b{flex:1;overflow-y:auto;padding:14px 16px;overscroll-behavior:contain}
+/* booking */
+.bk{display:flex;flex-direction:column;gap:12px;font-size:14px}
+.bk label.f{display:flex;flex-direction:column;gap:5px;font-weight:700}
+.bk :is(input:not([type=checkbox]),select){width:100%;min-height:46px;padding:10px 13px;border-radius:10px;border:1px solid #B9C5D6;background:#fff;color:#161C2E;font:500 16px 'Manrope',system-ui,sans-serif}
+.bk .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ph .bk .two{grid-template-columns:1fr}
+.days,.tms{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
+.day,.tm{min-height:42px;border:1px solid #B9C5D6;border-radius:10px;background:#fff;color:#161C2E;font:600 14px 'Manrope',system-ui,sans-serif;padding:6px 10px;cursor:pointer}
+.tm{min-width:62px}.day[aria-pressed=true],.tm[aria-pressed=true]{background:#161C2E;border-color:#161C2E;color:#fff}
+.tm[disabled]{color:#75838A;background:#EEF1F0;text-decoration:line-through;cursor:default;border-color:#DDE3E1}
+.bk .ck{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.45}
+.bk .ck input{width:20px;height:20px;flex:none;margin:0;accent-color:#2F4FA3}
+.bk .er{background:#FBE4E4;color:#7E1D1D;border-radius:10px;padding:10px 12px;font-weight:700}
+.bk-site{background:#fff;color:#161C2E;border-radius:20px;padding:24px}
+.okb{text-align:center;padding:14px 4px}.okb .ic{width:58px;height:58px;border-radius:50%;background:#D7F0E3;color:#1B6440;display:grid;place-items:center;font-size:28px;font-weight:800;margin:0 auto 12px}
+/* centre */
+.dg{padding:8px}.dg svg{display:block;width:100%;height:auto}
+.dg text{font:700 12.5px 'Manrope',system-ui,sans-serif;fill:#161C2E;text-anchor:middle}
+.dg rect{fill:#F3F6F5;stroke:#CBD5D2}.dg .srv rect{fill:#1B2340;stroke:#1B2340}.dg .srv text{fill:#fff}
+.dg line{stroke:#CBD5D2;stroke-width:2}.dg .on rect{stroke:#2F4FA3;stroke-width:2.5;fill:#E4EBFB}.dg .srv.on rect{fill:#2F4FA3}
+.dg line.on{stroke:#2F4FA3;stroke-width:3}.dg .off{opacity:.38}
+.pl{margin-top:14px;border-top:4px solid #2F4FA3}
+.pl dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 16px;margin:12px 0;font-size:14px}
+.pl dt{color:#55656A}.pl dd{margin:0;font-weight:700}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.rp{display:flex;gap:8px;margin-top:10px}.rp input{flex:1;min-width:0;min-height:42px;border:1px solid #B9C5D6;border-radius:10px;padding:8px 12px;font:500 15px 'Manrope',system-ui,sans-serif}
+.log{list-style:none;margin:10px 0 0;padding:0;font-size:14px}
+.log li{display:grid;grid-template-columns:104px 230px minmax(0,1fr);gap:4px 14px;padding:9px 0;border-top:1px solid #E6ECEA;line-height:1.45}
+.log .r{color:#2F4FA3;font-weight:700}.log time{color:#55656A;font-variant-numeric:tabular-nums}
+.log pre,.code{margin:4px 0 0;grid-column:3;background:#161C2E;color:#D6E2F5;border-radius:10px;padding:10px 12px;font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;white-space:pre}
+.real{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:18px}
+.real label,.fld{display:flex;flex-direction:column;gap:5px;font-weight:700;font-size:14px;margin-top:12px}
+:is(.real,.adm) :is(input:not([type=checkbox]),select,textarea){min-height:44px;border:1px solid #B9C5D6;border-radius:10px;padding:9px 12px;font:500 15px/1.45 'Manrope',system-ui,sans-serif;background:#fff;color:#161C2E;width:100%}
+.pv{background:#ECE7DF;border-radius:12px;padding:12px;margin:12px 0}
+.qr{display:flex;gap:18px;align-items:center;margin-top:12px;flex-wrap:wrap}.qr svg{width:176px;height:176px;flex:none;border:1px solid #E2E8E6;border-radius:12px;background:#fff}.qr>div{flex:1 1 180px}
+/* integrations */
+.hub{position:relative;display:grid;grid-template-columns:1fr 230px 1fr;gap:18px 110px;align-items:center;margin:22px 0}
+.hub>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hub .cl{display:flex;flex-direction:column;gap:12px;position:relative}
+.node{position:relative;text-align:left;background:#fff;border:1px solid #CBD5D2;border-radius:14px;padding:13px 16px;font:500 14px/1.4 'Manrope',system-ui,sans-serif;color:#44545A;cursor:pointer;width:100%}
+.node b{display:block;font-size:16px;color:#161C2E}.node:hover{border-color:#2F4FA3}
+.node[aria-pressed=true]{border-color:#2F4FA3;box-shadow:inset 0 0 0 1px #2F4FA3;background:#EEF2FB}
+.core{position:relative;background:#1B2340;color:#fff;border-radius:20px;padding:24px 18px;text-align:center;font-size:14px;line-height:1.45}.core b{display:block;font-size:19px;margin-bottom:6px}
+.det{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px}
+.det ul,.stp{margin:6px 0 0;padding-left:20px;line-height:1.55;font-size:15px;color:#2E3E42}.det li{margin-bottom:5px}.det h3{margin-top:14px}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;margin-top:40px;align-items:start}
+.tps{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.tp{display:flex;justify-content:space-between;gap:12px;align-items:center;text-align:left;border:1px solid #E2E8E6;background:#fff;border-radius:12px;padding:12px 14px;font:700 15px/1.35 'Manrope',system-ui,sans-serif;color:#161C2E;cursor:pointer}
+.tp span{font-size:13px;font-weight:500;color:#55656A;display:block}.tp[aria-pressed=true]{border-color:#2F4FA3;background:#EEF2FB}
+.ru{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:40px}
+.stp li{margin-bottom:9px}
+/* admin */
+.adm{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:80vh}
+.side{background:#161C2E;padding:20px 12px;display:flex;flex-direction:column;gap:4px}
+.side button{min-height:44px;text-align:left;border:0;border-radius:10px;padding:10px 12px;background:transparent;color:#C9D6D3;font:600 15px 'Manrope',system-ui,sans-serif;cursor:pointer;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.side button[aria-current]{background:#2C3657;color:#fff;font-weight:800}.side em{font-style:normal;font-size:12px;background:#E8A33D;color:#2B1B00;border-radius:999px;padding:1px 8px;font-weight:800}
+.am{padding:24px;min-width:0}.am .hd{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;margin-bottom:18px}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}.kp b{display:block;font-size:28px;font-weight:800;margin-top:2px}
+.tb{overflow-x:auto;padding:0}.tb table{width:100%;border-collapse:collapse;font-size:14px}.tb th{font-size:13px;color:#55656A;background:#F3F6F5}.adm .tb :is(th,td){white-space:nowrap;vertical-align:middle}
+.sch td,.sch th{text-align:center;padding:6px!important;border:1px solid #E6ECEA}.sch td:first-child{font-weight:700;text-align:left;padding:6px 12px!important}
+.sch .x{display:block;border-radius:8px;padding:8px 6px;font-size:12.5px;font-weight:700;background:#E6ECEA;color:#4A5674;min-width:68px}.sch .m{background:#DCE8FB;color:#1D4597}.sch .y{background:#D7F0E3;color:#1B6440}.sch .fr{background:none;color:#6B7A80;font-weight:500}
+.ch{display:grid;grid-template-columns:250px minmax(0,1fr);gap:16px}.ch .ls{display:flex;flex-direction:column;gap:6px}
+.ch .bx{border-radius:16px;overflow:hidden;border:1px solid #E2E8E6;display:flex;flex-direction:column;height:560px}
+.rl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0;border-top:1px solid #E6ECEA}.rl details{grid-column:1/-1}.rl summary{cursor:pointer;color:#2F4FA3;font-weight:700;font-size:14px;padding:6px 0}
+.sw{width:50px;height:30px;border-radius:99px;border:0;padding:3px;background:#A9B7B3;cursor:pointer;display:flex}.sw[aria-pressed=true]{background:#2F4FA3;justify-content:flex-end}.sw:before{content:"";width:24px;height:24px;border-radius:50%;background:#fff}
+.br{display:grid;grid-template-columns:110px minmax(0,1fr) 34px;gap:12px;align-items:center;font-size:14px;margin-top:10px}.br i{height:20px;border-radius:0 5px 5px 0;background:#2F4FA3;min-width:2px}
+@media (max-width:1180px){.stage{grid-template-columns:300px minmax(0,1fr);}.stage>.ad{grid-column:1/-1;max-width:420px;width:100%;margin:0 auto}.hub{gap:18px 60px}}
+@media (max-width:900px){#nav .in{flex-wrap:wrap}.dir{grid-template-columns:1fr;position:sticky;top:104px;z-index:5;gap:8px;padding:12px}.dir .clk{display:flex;gap:10px;align-items:baseline}.dir .clk b{font-size:19px}.dir .say{font-size:14px;min-height:40px}.dir .do .btn.p{flex:1;max-width:none}
+.stage,.real,.det,.g2,.ru,.ch{grid-template-columns:minmax(0,1fr)}.stage>.ad{max-width:none}.ph{max-width:360px;width:100%;margin:0 auto}.log li{grid-template-columns:auto minmax(0,1fr)}.log li>span:last-of-type,.log pre{grid-column:1/-1}
+.hub{grid-template-columns:minmax(0,1fr)}.hub>svg{display:none}.hub .cr{order:-1}.kp{grid-template-columns:1fr 1fr}
+.adm{grid-template-columns:minmax(0,1fr)}.side{flex-direction:row;overflow-x:auto;padding:8px}.side button{flex:none}.side .sb{display:none}.am{padding:18px 14px}.bk-site{padding:18px}}
+@media (max-width:480px){.bk .two{grid-template-columns:1fr}.md h1{font-size:25px!important}.md h2{font-size:21px!important}}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.lv-top .g{min-width:0;max-width:100%}.seg{min-width:0}
+.lv{padding-top:12px}.lv-top{margin-bottom:10px}.lv .dir{margin-bottom:10px;padding:8px 12px 8px 18px}.dir .btn.p{max-width:330px}
+@media (min-width:901px){.lv .stage .ph{height:clamp(440px,calc(100vh - 270px),620px)}.lv .dg svg{height:clamp(165px,calc(100vh - 575px),250px)}.lv .pl{margin-top:10px;padding:14px 18px}.lv .pl dl{margin:8px 0}}
+@media (max-width:900px){.dir .btn.p{max-width:none!important}}
 </style>
 </head>
 <body>
-<header id="nav"><div class="in"><b>Meir Dental · демо</b><nav class="tabs" aria-label="Разделы"><button type="button" data-view="site">Сайт клиники</button><button type="button" data-view="automation"><span class="l">Как работает автоматизация</span><span class="s">Автоматизация</span></button><button type="button" data-view="pricing"><span class="l">Прайс и расходы</span><span class="s">Прайс</span></button><button type="button" data-view="admin">Админ-панель</button></nav></div></header>
+<header id="nav"><div class="in"><b>Meir Dental · демо</b><nav class="tabs" aria-label="Разделы"><button type="button" data-view="site"><span class="l">Сайт клиники</span><span class="s">Сайт</span></button><button type="button" data-view="live"><span class="l">Живая демонстрация</span><span class="s">Демонстрация</span></button><button type="button" data-view="integrations"><span class="l">Интеграции</span><span class="s">Интеграции</span></button><button type="button" data-view="automation"><span class="l">Как работает автоматизация</span><span class="s">Автоматизация</span></button><button type="button" data-view="admin"><span class="l">Админ-панель</span><span class="s">Админка</span></button><button type="button" data-view="pricing"><span class="l">Прайс и расходы</span><span class="s">Прайс</span></button></nav></div></header>
 <main id="app"></main>
-<div id="foot">Демо-версия для презентации. Пациенты в админ-панели и цифры в калькуляторе — примеры. Данные о клинике — из 2ГИС, декабрь 2026.</div>
+<div id="foot">Демо-версия для презентации. Пациенты и цифры в калькуляторе — примеры, ответы ИИ в демо заготовлены. Введённые данные остаются в этом браузере. Данные о клинике — из 2ГИС, декабрь 2026.</div>
 <template id="tpl-site">
 
 <div style="width: 100%; font-family: 'Manrope', system-ui, sans-serif; color: #161C2E; background: #F6F8F7">
@@ -179,14 +307,9 @@ th,td{text-align:left;padding:12px 14px;border-bottom:1px solid #E6ECEA;vertical
 <div style="background: {{accent}}; border-radius: 28px; padding: 48px; display: flex; flex-wrap: wrap; gap: 40px; color: #FFFFFF">
 <div style="flex: 1 1 360px; min-width: 0">
 <h2 style="margin: 0 0 16px; font-size: 36px; font-weight: 800">Запишитесь на консультацию</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #E6ECFB">Администратор перезвонит в течение 15 минут и подберёт удобное время. Консультация бесплатная.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #E6ECFB">Выберите врача и удобное время. В рабочие часы администратор подтвердит запись в течение 15 минут. Консультация бесплатная.</p>
 </div>
-<form style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Имя<input type="text" placeholder="Как к вам обращаться" style="padding: 14px 16px; border-radius: 10px; border: 0; font: inherit; font-size: 16px; font-weight: 400"></label>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Телефон<input type="tel" placeholder="+7" style="padding: 14px 16px; border-radius: 10px; border: 0; font: inherit; font-size: 16px; font-weight: 400"></label>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Услуга<select style="padding: 14px 16px; border-radius: 10px; border: 0; font: inherit; font-size: 16px; font-weight: 400"><option>Консультация</option><option>Лечение</option><option>Имплантация</option><option>Брекеты / элайнеры</option><option>Острая боль</option></select></label>
-<button type="button" style="margin-top: 6px; padding: 16px; border-radius: 12px; border: 0; background: #161C2E; color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer">Отправить заявку</button>
-</form>
+<div data-booking class="bk-site" style="flex: 1.4 1 420px; min-width: 0"></div>
 </div>
 </section>
 
@@ -232,6 +355,7 @@ th,td{text-align:left;padding:12px 14px;border-bottom:1px solid #E6ECEA;vertical
 <div style="font-size: 14px; font-weight: 700; color: #B4C6F5; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 14px">Автоматизация бизнес-процессов</div>
 <h1 style="margin: 0 0 18px; font-size: 48px; line-height: 1.1; font-weight: 800; max-width: 820px">Сайт, который сам принимает заявки, напоминает о визитах и собирает отзывы</h1>
 <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #CFE0EA; max-width: 720px">Ниже — путь пациента от поиска клиники до повторного визита. Отмечено, что делает система, а что — администратор.</p>
+<a href="#live" style="display:inline-block;margin-top:24px;background:#FFFFFF;color:#1B2340;text-decoration:none;padding:14px 24px;border-radius:12px;font-weight:800;font-size:16px">Посмотреть вживую</a>
 </div>
 </section>
 
@@ -454,102 +578,359 @@ th,td{text-align:left;padding:12px 14px;border-bottom:1px solid #E6ECEA;vertical
 </section>
 
 </div>
-</template><template id="tpl-admin">
-
-<div style="width: 100%; font-family: 'Manrope', system-ui, sans-serif; color: #161C2E; background: #F1F4F3">
-<div style="width: 100%; min-height: 1100px; display: flex; flex-wrap: wrap; font-family: 'Manrope', system-ui, sans-serif; color: #161C2E; background: #F1F4F3">
-
-<aside style="flex: 1 1 220px; max-width: 100%; background: #161C2E; color: #C9D6D3; padding: 24px 16px; display: flex; flex-direction: column; gap: 4px">
-<div style="font-weight: 800; font-size: 18px; color: #FFFFFF; padding: 0 12px 20px">Meir Dental · Админ</div>
-<a href="#" style="padding: 12px; border-radius: 10px; background: #2C3657; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 15px">Заявки</a>
-<a href="#" style="padding: 12px; border-radius: 10px; color: #C9D6D3; text-decoration: none; font-weight: 500; font-size: 15px">Расписание врачей</a>
-<a href="#" style="padding: 12px; border-radius: 10px; color: #C9D6D3; text-decoration: none; font-weight: 500; font-size: 15px">Пациенты</a>
-<a href="#" style="padding: 12px; border-radius: 10px; color: #C9D6D3; text-decoration: none; font-weight: 500; font-size: 15px">Автоматизация</a>
-<a href="#" style="padding: 12px; border-radius: 10px; color: #C9D6D3; text-decoration: none; font-weight: 500; font-size: 15px">Цены и услуги</a>
-<a href="#" style="padding: 12px; border-radius: 10px; color: #C9D6D3; text-decoration: none; font-weight: 500; font-size: 15px">Отчёты</a>
-<div style="margin-top: auto; padding: 20px 12px 0; font-size: 13px; color: #8FA3A0">Демо-данные для показа</div>
-</aside>
-
-<main style="flex: 999 1 560px; min-width: 0; padding: 28px; display: flex; flex-direction: column; gap: 24px">
-
-<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
-<div>
-<h1 style="margin: 0; font-size: 28px; font-weight: 800">Заявки</h1>
-<div style="font-size: 14px; color: #55656A; margin-top: 4px">Все обращения: сайт, Instagram, 2ГИС, WhatsApp</div>
-</div>
-<button type="button" onClick="{{simulate}}" style="padding: 14px 22px; border: 0; border-radius: 12px; background: #2F4FA3; color: #FFFFFF; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer">+ Симулировать заявку с сайта</button>
-</div>
-
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px">
-<sc-for list="{{kpis}}" as="k" hint-placeholder-count="4">
-<div style="background: #FFFFFF; border: 1px solid #E2E8E6; border-radius: 16px; padding: 18px 20px">
-<div style="font-size: 14px; color: #55656A">{{k.label}}</div>
-<div style="font-size: 32px; font-weight: 800; margin-top: 6px">{{k.value}}</div>
-</div>
-</sc-for>
-</div>
-
-<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
-
-<section style="flex: 2 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #E2E8E6; border-radius: 18px; padding: 8px 0">
-<div style="padding: 14px 20px 6px; font-size: 18px; font-weight: 700">Последние заявки</div>
-<div style="overflow-x: auto">
-<table style="width: 100%; border-collapse: collapse; font-size: 14px">
-<thead><tr style="color: #55656A; font-size: 13px"><th>Время</th><th>Пациент</th><th>Услуга</th><th>Источник</th><th>Статус</th><th>Действие</th></tr></thead>
-<tbody>
-<tr data-for="{{rows}}" data-as="r">
-<td style="color: #55656A">{{r.time}}</td>
-<td><div style="font-weight: 700">{{r.name}}</div><div style="font-size: 13px; color: #55656A">{{r.phone}}</div></td>
-<td>{{r.service}}</td>
-<td>{{r.source}}</td>
-<td><span style="display: inline-block; padding: 5px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; background: {{r.pillBg}}; color: {{r.pillColor}}">{{r.statusLabel}}</span></td>
-<td>
-<sc-if value="{{r.hasAction}}" hint-placeholder-val="{{true}}">
-<button type="button" onClick="{{r.advance}}" style="padding: 8px 12px; border-radius: 8px; border: 1px solid #2F4FA3; background: #FFFFFF; color: #2F4FA3; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer">{{r.actionLabel}}</button>
-</sc-if>
-</td>
-</tr>
-</tbody>
-</table>
-</div>
-</section>
-
-<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
-
-<section style="background: #FFFFFF; border: 1px solid #E2E8E6; border-radius: 18px; padding: 20px">
-<div style="font-size: 18px; font-weight: 700; margin-bottom: 4px">Автоматизация</div>
-<div style="font-size: 13px; color: #55656A; margin-bottom: 14px">Включите или выключите правило — и посмотрите на журнал</div>
-<div style="display: flex; flex-direction: column; gap: 12px">
-<sc-for list="{{rules}}" as="u" hint-placeholder-count="6">
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
-<div style="min-width: 0"><div style="font-size: 14px; font-weight: 700">{{u.name}}</div><div style="font-size: 13px; color: #55656A">{{u.desc}}</div></div>
-<button type="button" onClick="{{u.toggle}}" aria-pressed="{{u.pressed}}" aria-label="{{u.name}}" style="flex: 0 0 auto; width: 48px; height: 28px; border-radius: 999px; border: 0; padding: 3px; cursor: pointer; display: flex; justify-content: {{u.justify}}; background: {{u.trackBg}}"><span style="width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF"></span></button>
-</div>
-</sc-for>
-</div>
-</section>
-
-<section style="background: #FFFFFF; border: 1px solid #E2E8E6; border-radius: 18px; padding: 20px">
-<div style="font-size: 18px; font-weight: 700; margin-bottom: 14px">Журнал действий</div>
-<div style="display: flex; flex-direction: column; gap: 10px">
-<sc-for list="{{log}}" as="l" hint-placeholder-count="5">
-<div style="display: flex; gap: 10px; font-size: 13px; line-height: 1.45">
-<span style="flex: 0 0 auto; color: #55656A; font-weight: 600">{{l.time}}</span>
-<span>{{l.text}}</span>
-</div>
-</sc-for>
-</div>
-</section>
-
-</div>
-</div>
-</main>
-</div>
-</div>
 </template>
 <script>
+/* QR Code Generator for JavaScript, (c) 2009 Kazuhiko Arase, MIT */
+var qrcode=function(){var t=function(t,r){var e=t,n=c[r],o=null,i=0,a=null,u=[],f={},g=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=y(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),g=i-1;g>0;g-=2)for(6==g&&(g-=1);;){for(var c=0;c<2;c+=1)if(null==o[n][g-c]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,g-c)&&(l=!l),o[n][g-c]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},y=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,g=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,g),i[u]=new Array(f);for(var c=0;c<i[u].length;c+=1)i[u][c]=255&t.getBuffer()[c+e];e+=f;var l=B.getErrorCorrectPolynomial(g),h=C(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),c=0;c<a[u].length;c+=1){var s=c+h.getLength()-a[u].length;a[u][c]=s>=0?h.getAt(s):0}}var v=0;for(c=0;c<r.length;c+=1)v+=r[c].totalCount;var d=new Array(v),w=0;for(c=0;c<n;c+=1)for(u=0;u<r.length;u+=1)c<i[u].length&&(d[w]=i[u][c],w+=1);for(c=0;c<o;c+=1)for(u=0;u<r.length;u+=1)c<a[u].length&&(d[w]=a[u][c],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var c=0;for(i=0;i<r.length;i++)c+=r[i].dataCount;if(o.getLengthInBits()<=8*c)break}e=t}g(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){g(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,g,c=f.getModuleCount()*t+2*r,l="";for(g="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+c+'px" height="'+c+'px"',l+=' viewBox="0 0 '+c+" "+c+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+p([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+p(n.id)+'">'+p(n.text)+"</title>":"",l+=e.text?'<description id="'+p(e.id)+'">'+p(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+g);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1})},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=p(e),o+='"'),o+="/>"};var p=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,g=a-t,c={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<g&&u<=r&&r<g&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<g&&u<=r+1&&r+1<g&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=g?l[i]:c[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,g=a-r,c=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<g&&u<=e&&e<g&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?c:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,g=8,c={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,y=6,p=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case y:return function(t,r){return(t*r%2+t*r%3)%2==0};case p:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=C([1],0),e=0;e<t;e+=1)r=r.multiply(C([1,k.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case g:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case g:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case g:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var g=0;t.isDark(n,o)&&(g+=1),t.isDark(n+1,o)&&(g+=1),t.isDark(n,o+1)&&(g+=1),t.isDark(n+1,o+1)&&(g+=1),0!=g&&4!=g||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var c=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(c+=1);return e+=Math.abs(100*c/r/r-50)/5*10},o),k=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function C(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=k.gexp(k.glog(n.getAt(e))+k.glog(t.getAt(o)));return C(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=k.glog(n.getAt(0))-k.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=k.gexp(k.glog(t.getAt(o))+r);return C(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case c.L:return t[4*(r-1)+0];case c.M:return t[4*(r-1)+1];case c.Q:return t[4*(r-1)+2];case c.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],g=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(g,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=g,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,g,c,l=D(),h=(f=l,g=0,c=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;g+r>=8;)f.writeByte(255&(t<<g|c)),r-=8-g,t>>>=8-g,c=0,g=0;c|=t<<g,g+=r},flush:function(){g>0&&f.writeByte(c)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),g=0;g<f.length;g+=1)u.writeByte(f[g]);return u.flush(),"data:image/gif;base64,"+u};return t}();
+
+/* ===== Общая «живая» база демо: сайт, телефоны и админка читают одно состояние ===== */
+const MD=(()=>{
+const KEY='meir-demo-2',H=36e5,M=6e4,D=864e5;
+const PHONE='+7 776 386 36 36',GIS='https://2gis.kz/almaty/firm/70000001115413901';
+const DOCS=['Мейіржан Аманович','Адиль Муратович','Расул Азизович','Ержан Ахметұлы','Ермахан Серікұлы','Маржан'];
+const PK={start:'Старт',standard:'Стандарт',pro:'Про'};
+const RULES=[
+ ['notify','Уведомить администратора','Сразу после заявки, в WhatsApp','start'],
+ ['autoreply','Автоответ пациенту','Через минуту после заявки','standard'],
+ ['confirm','Подтверждение записи','Когда администратор поставил время','standard'],
+ ['r24','Напоминание за 24 часа','С кнопками «Приду», «Перенести», «Отменить»','standard'],
+ ['r2','Напоминание за 2 часа','Короткое, с адресом','standard'],
+ ['review','Просьба об отзыве','Через 3 часа после визита, ссылка на 2ГИС','standard'],
+ ['summary','Вечерняя сводка','Каждый день в 20:30','standard'],
+ ['recall','Профосмотр через 6 месяцев','Приглашение вернуться','pro'],
+ ['ai','ИИ-администратор','Отвечает на вопросы в WhatsApp 24/7','pro']];
+const LV={start:0,standard:1,pro:2};
+const TPL={
+ autoreply:'Здравствуйте, {имя}! Это Meir Dental. Мы получили вашу заявку на {дата}, {время}. {когда}',
+ confirm:'{имя}, вы записаны.\n\n{дата}, {время}\nВрач: {врач}\nАдрес: Толе би, 221\n\n{напоминание}',
+ r24:'{имя}, напоминаем о визите в Meir Dental: {дата}, {время}. Вы придёте?',
+ r2:'{имя}, ждём вас сегодня в {время}. Адрес: Толе би, 221, рядом есть парковка.',
+ review:'{имя}, спасибо, что пришли к нам! Если есть минута, оставьте, пожалуйста, отзыв в 2ГИС: он помогает другим пациентам.',
+ recall:'{имя}, здравствуйте! С вашего визита в Meir Dental прошло полгода. Приглашаем на профилактический осмотр. Подобрать время?'};
+const TNAME={autoreply:'request_received',confirm:'visit_confirmed',r24:'reminder_24h',r2:'reminder_2h',review:'review_request',recall:'checkup_6m',admin:'admin_new_request'};
+const SERV=[['Консультация','Осмотр и план лечения.','Бесплатно'],['Неотложная помощь','Острая боль, сколы и другие срочные случаи у взрослых.',''],['Лечение и реставрация','Лечение кариеса, восстановление формы зуба.',''],['Имплантация','Установка имплантов и восстановление утраченных зубов.',''],['Брекеты','Исправление прикуса у взрослых.',''],['Протезирование','Коронки и протезы, план и сроки после осмотра.',''],['Удаление зубов','В том числе зубов мудрости.',''],['Профессиональная чистка','Удаление налёта и зубного камня.','']];
+const ST={chat:['Переписка','#E9E4F6','#4A3487'],new:['Новая','#FDF0D5','#7A4B00'],confirmed:['Записан','#DCE8FB','#1D4597'],agreed:['Придёт','#D7F0E3','#1B6440'],moving:['Переносит','#FDF0D5','#7A4B00'],visited:['Пришёл','#D7F0E3','#1B6440'],noshow:['Не пришёл','#F6DCDC','#8A2323'],cancelled:['Отменён','#E6ECEA','#4A5560']};
+const at=(base,d,h,m=0)=>{const x=new Date(base);x.setHours(0,0,0,0);x.setDate(x.getDate()+d);x.setHours(h,m);return x.getTime();};
+const p2=n=>String(n).padStart(2,'0');
+const hm=t=>{const d=new Date(t);return p2(d.getHours())+':'+p2(d.getMinutes());};
+const MON=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'],WD=['вс','пн','вт','ср','чт','пт','сб'];
+const dm=t=>{const d=new Date(t);return d.getDate()+' '+MON[d.getMonth()];};
+const wd=t=>WD[new Date(t).getDay()];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const open=t=>{const h=new Date(t).getHours();return h>=10&&h<20;};
+const price=s=>s[2]||'Цена после осмотра';
+const isOn=id=>!!S.rules[id];
+const pkgRules=p=>Object.fromEntries(RULES.map(r=>[r[0],LV[r[3]]<=LV[p]]));
+
+function fresh(pkg='standard',sc='normal'){
+ const n=Date.now(),t=sc==='night'?at(n,0,23,40):at(n,0,10,15);
+ const L=(id,name,ph,service,source,status,slot,doc,made)=>({id,name,phone:'+7 7•• ••• '+ph,service,source,status,slot,doctor:DOCS[doc],made,chat:[],seed:true});
+ return {t,pkg,sc,rules:pkgRules(pkg),tpl:{},services:SERV.map(s=>s.slice()),next:1042,cur:null,jobs:[],admin:[],log:[],say:'',aiStep:0,
+  leads:[L(1041,'Ерлан Т.','56 78','Брекеты','Instagram','confirmed',at(t,1,15),1,t-35*M),L(1040,'Мадина К.','90 11','Профессиональная чистка','2ГИС','agreed',at(t,0,17),2,t-20*H),L(1039,'Данияр А.','22 33','Лечение и реставрация','WhatsApp','visited',at(t,-1,12),0,t-50*H),L(1038,'Сауле Б.','44 55','Протезирование','Сайт','noshow',at(t,-1,16),3,t-52*H),L(1037,'Жанна М.','61 08','Консультация','2ГИС','visited',at(t,-1,18),0,t-54*H)]};
+}
+let S;try{S=JSON.parse(localStorage.getItem(KEY));}catch(e){}
+if(!S||!S.leads||!S.rules||Math.abs(Date.now()-(S.wall||0))>12*H)S=fresh();
+let draw=()=>{},pulse=()=>{},typing=false,busy=false,q=[],gen=0;
+function save(){S.wall=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}draw();}
+window.addEventListener('storage',e=>{if(e.key===KEY&&e.newValue){try{const a=JSON.stringify(S.services);S=JSON.parse(e.newValue);draw(a!==JSON.stringify(S.services));}catch(x){}}});
+
+/* очередь шагов с паузами, чтобы было видно, что за чем происходит */
+const speed=()=>MD.fast?5:850;
+function run(steps){q.push(...steps);if(!busy)tick();}
+function tick(){const f=q.shift();if(!f){busy=false;typing=false;draw();return;}busy=true;const g=gen;f();save();setTimeout(()=>{if(g===gen)tick();},speed());}
+const lead=id=>S.leads.find(l=>l.id===id);
+const cur=()=>lead(S.cur);
+function ev(a,b,text,api){S.log.unshift({t:S.t,a,b,text,api});S.log=S.log.slice(0,40);pulse(a,b);}
+const first=n=>n.trim().split(/\s+/)[0];
+function fill(key,l){const v={имя:first(l.name),дата:l.slot?dm(l.slot)+' ('+wd(l.slot)+')':'',время:l.slot?hm(l.slot):'',врач:l.doctor||'',напоминание:l.slot-D>S.t?'За сутки пришлём напоминание.':'За 2 часа пришлём напоминание.',когда:open(S.t)?'Администратор подтвердит время в течение 15 минут.':'Сейчас клиника закрыта. Администратор подтвердит время после 10:00.'};
+ return (S.tpl[key]??TPL[key]).replace(/\{([а-яё]+)\}/gi,(m,k)=>v[k]??m);}
+const wire=(to,type,body)=>'POST /messages\n'+JSON.stringify({messaging_product:'whatsapp',to,type,[type]:body},null,1);
+function say(l,text,o={}){l.chat.push({f:'b',x:text,t:S.t,...o});}
+function tplTo(l,key,o={}){say(l,fill(key,l),o);
+ ev('srv','pwa','Пациенту: '+MSG[key],wire('телефон пациента','template',{name:TNAME[key],language:{code:'ru'},...(o.b?{buttons:o.b.map(b=>b[1])}:{})}));}
+const MSG={autoreply:'автоответ',confirm:'подтверждение записи',r24:'напоминание за 24 часа',r2:'напоминание за 2 часа',review:'просьба об отзыве',recall:'приглашение на осмотр'};
+function adm(text,o={}){S.admin.push({f:'b',x:text,t:S.t,...o});ev('srv','awa',o.ev||'Администратору: уведомление',wire('телефон администратора','template',{name:o.tn||TNAME.admin,language:{code:'ru'}}));}
+const when=l=>dm(l.slot)+', '+hm(l.slot);
+const job=(k,t,id)=>S.jobs.push({k,t,id});
+function plan(l){S.jobs=S.jobs.filter(j=>j.id!==l.id||!['r24','r2'].includes(j.k));
+ if(l.slot-D>S.t+M)job('r24',l.slot-D,l.id);
+ if(l.slot-2*H>S.t+M)job('r2',l.slot-2*H,l.id);}
+function planSummary(){let t=at(S.t,0,20,30);if(t<=S.t)t=at(S.t,1,20,30);if(!S.jobs.some(j=>j.k==='summary'))job('summary',t);}
+
+const A={
+ book(d){const l={id:S.next++,name:d.name.trim(),phone:d.phone.trim(),service:d.service,doctor:d.doctor,slot:d.slot,source:d.source||'Сайт',status:'new',made:S.t,chat:[]};
+  const s=[()=>{S.leads.unshift(l);S.cur=l.id;S.say='Заявка с сайта сохранена в базе. Даже если никто не смотрит в телефон, она не потеряется.';ev('site','srv','Новая заявка №'+l.id,'POST /api/requests\n'+JSON.stringify({id:l.id,source:l.source,slot:new Date(l.slot).toISOString(),consent:true},null,1));if(isOn('summary'))planSummary();}];
+  if(S.pkg!=='start')s.push(()=>ev('srv','pan','Заявка появилась в админ-панели'));
+  s.push(...intake(l));run(s);},
+ confirm(id){const l=lead(id);if(!l||!['new'].includes(l.status))return;
+  run([()=>{if(!open(S.t))S.t=at(S.t,new Date(S.t).getHours()<10?0:1,10,5);else S.t+=4*M;l.status='confirmed';if(l.slot<S.t+H)l.slot=free(l.doctor,S.t,1)[0];S.say='Администратор нажал одну кнопку. Время в расписании занято, пациент получает подтверждение.';ev('pan','srv','Администратор записал пациента: '+first(l.name));plan(l);},
+   ()=>ev('srv','sch','Время занято: '+when(l)),
+   ...(isOn('confirm')?[()=>tplTo(l,'confirm',{link:'cal',lid:l.id})]:[])]);},
+ tap(id,btn,label,text){const l=lead(id);if(!l)return;
+  const m=[...l.chat].reverse().find(x=>x.b&&!x.done);if(m)m.done=true;
+  const s=[()=>{l.chat.push({f:'p',x:text||label,t:S.t+=M});ev('pwa','srv','Пациент ответил: «'+(text||label)+'»',text?null:'webhook → messages\n'+JSON.stringify({type:'button',button:{text:label}},null,1));}];
+  if(btn==='yes')s.push(()=>{l.wait=false;l.status='agreed';say(l,'Спасибо! Ждём вас.');ev('srv','pwa','Ответ пациенту');S.say='Пациент подтвердил визит, статус сменился сам. Звонить ему не нужно.';},()=>ev('srv','pan','Статус: «Придёт»'));
+  if(btn==='move')s.push(()=>{l.wait=false;l.status='moving';l.pick=free(l.doctor,Math.max(S.t,l.slot+H),3);say(l,'Конечно. Выберите удобное время:',{b:l.pick.map(t=>['slot:'+t,wd(t)+', '+dm(t)+', '+hm(t)])});ev('srv','pwa','Свободное время из расписания');S.say='Система сама предложила свободное время этого врача. Администратор не участвует.';});
+  if(btn==='cancel')s.push(()=>{const was=when(l);l.wait=false;l.status='cancelled';S.jobs=S.jobs.filter(j=>j.id!==l.id);say(l,'Запись отменена. Когда будет удобно, напишите нам, подберём новое время.');ev('srv','sch','Время освободилось: '+was);l.was=was;},()=>{adm('Отмена: '+l.name+'\nОсвободилось время: '+l.was+', '+l.doctor+'.\nМожно записать другого пациента.',{tn:'admin_slot_free',ev:'Администратору: освободилось время'});S.say='Клиника узнала об отмене за сутки, а не по пустому креслу. Время можно отдать другому пациенту.';});
+  if(btn.startsWith('slot:')){const t=+btn.slice(5);s.push(()=>{const old=l.slot;l.pick=null;const isNew=l.status==='chat';l.slot=t;if(isNew){l.status='new';l.human=false;l.doctor=l.doctor||DOCS[0];say(l,'Записал пожелание: '+when(l)+'. Администратор подтвердит время.');ev('srv','pwa','Ответ пациенту');S.say='Переписка превратилась в заявку: имя, время и источник уже в админ-панели.';planSummary();}
+    else{l.status='confirmed';l.moved=true;l.old=dm(old)+', '+hm(old);say(l,'Готово, перенесли: '+when(l)+', врач '+l.doctor+'.',{link:'cal',lid:l.id});ev('srv','sch','Запись перенесена: '+l.old+' → '+when(l));plan(l);S.say='Запись перенесена, старое время снова свободно, напоминания пересчитаны.';}},
+    ()=>adm(l.old?'Перенос: '+l.name+'\nБыло: '+l.old+'\nСтало: '+when(l):'Заявка №'+l.id+' из WhatsApp\n'+l.name+'\nЖелаемое время: '+when(l),{b:l.old?null:[['panel','Открыть в панели']],ev:'Администратору: '+(l.old?'перенос записи':'новая заявка')}));}
+  run(s);},
+ visit(id,came){const l=lead(id);if(!l||!['confirmed','agreed'].includes(l.status))return;
+  run([()=>{S.t=Math.max(S.t,l.slot+45*M);l.wait=false;l.status=came?'visited':'noshow';S.jobs=S.jobs.filter(j=>j.id!==l.id);if(came){if(isOn('review'))job('review',S.t+3*H,l.id);const r=new Date(S.t);r.setMonth(r.getMonth()+6);r.setHours(12,0);if(isOn('recall'))job('recall',r.getTime(),l.id);}
+   S.say=came?'Визит отмечен. Просьба об отзыве уйдёт сама через 3 часа.':'Неявка отмечена и попадёт в отчёт. Просьба об отзыве такому пациенту не уходит.';ev('pan','srv',(came?'Визит отмечен: ':'Неявка: ')+first(l.name));}]);},
+ job(j){S.jobs.splice(S.jobs.indexOf(j),1);S.t=Math.max(S.t,j.t);const l=lead(j.id);
+  if(j.k==='summary'){const day=at(S.t,0,0),T=S.leads.filter(x=>x.made>=day&&x.made<=S.t),by={};T.forEach(x=>by[x.source]=(by[x.source]||0)+1);const tm=S.leads.filter(x=>x.slot>=day+D&&x.slot<day+2*D&&['confirmed','agreed'].includes(x.status)).length;
+   run([()=>{adm('Сводка за '+dm(S.t)+'\n\nЗаявок: '+T.length+(T.length?'\n'+Object.entries(by).map(([k,v])=>k+': '+v).join('\n'):'')+'\nЗаписаны на завтра: '+tm,{tn:'daily_summary',ev:'Администратору: вечерняя сводка'});S.say='Сводка приходит каждый вечер: сколько было заявок и откуда они пришли.';}]);return;}
+  if(!l)return save();
+  if(j.k==='r24')run([()=>{tplTo(l,'r24',{b:[['yes','Приду'],['move','Перенести'],['cancel','Отменить']]});l.wait=true;S.say='Прошло время, и напоминание ушло само. Нажмите кнопку в телефоне пациента.';}]);
+  if(j.k==='r2')run([()=>{l.wait=false;tplTo(l,'r2',{link:'map'});S.say='За 2 часа приходит короткое сообщение с адресом и маршрутом.';}]);
+  if(j.k==='review')run([()=>{tplTo(l,'review',{link:'review'});S.say='Ссылка ведёт в настоящую карточку Meir Dental в 2ГИС. Отзыв просят у каждого, кто пришёл.';}]);
+  if(j.k==='recall')run([()=>{tplTo(l,'recall');S.say='Через полгода система сама приглашает пациента на осмотр.';}]);},
+ write(text){text=text.trim();if(!text)return;let l=cur();
+  const s=[];if(!l){l={id:S.next++,name:S.guest||'Алия',phone:'+7 7•• ••• 12 34',service:'Консультация',source:'WhatsApp',status:'chat',slot:null,doctor:DOCS[0],made:S.t,chat:[]};const L=l;s.push(()=>{S.leads.unshift(L);S.cur=L.id;L.chat.push({f:'p',x:text,t:S.t});ev('pwa','srv','Сообщение от пациента','webhook → messages\n'+JSON.stringify({type:'text',text:{body:text}},null,1));});}
+  else s.push(()=>{l.chat.push({f:'p',x:text,t:S.t+=M});ev('pwa','srv','Сообщение от пациента','webhook → messages\n'+JSON.stringify({type:'text',text:{body:text}},null,1));});
+  if(l.wait&&!/[?]/.test(text)){const k=/перен|друг(ое|ой) (врем|ден)/i.test(text)?'move':/отмен|не (смогу|приду|получ)/i.test(text)?'cancel':/^(да|приду|буду|ок|хорошо|иә|келемін)/i.test(text)?'yes':null;
+   if(k){const m=[...l.chat].reverse().find(x=>x.b&&!x.done);if(m)m.done=true;A.tap(l.id,k,'',text);return;}}
+  const hand=(reply,why)=>[()=>{l.human=true;if(reply){say(l,reply,{ai:1});ev('srv','pwa','Ответ пациенту');}},()=>{adm(why+'\n'+l.name+': «'+text+'»',{b:S.pkg==='start'?null:[['panel','Ответить в панели']],tn:'admin_need_reply',ev:'Администратору: нужен ответ человека'});S.say=isOn('ai')?'ИИ не ставит диагноз и не спорит: сложный вопрос он передал человеку.':'ИИ выключен, поэтому вопрос сразу ушёл администратору.';}];
+  if(l.human){s.push(()=>ev('srv','pan','Сообщение в переписке с администратором'));return run(s);}
+  if(!isOn('ai')){s.push(...hand(null,'Вопрос от пациента'));return run(s);}
+  const r=brain(text);s.push(()=>{typing=true;ev('srv','ai','Вопрос передан ИИ','запрос к ИИ\n'+JSON.stringify({правила:'прайс, адрес, график; без диагнозов',вопрос:text},null,1));});
+  s.push(()=>{typing=false;ev('ai','srv',r.hand?'ИИ решил позвать человека':'ИИ подготовил ответ');});
+  if(r.hand)s.push(...hand(r.x,r.hand));
+  else s.push(()=>{if(r.slots){l.pick=free(l.doctor||DOCS[0],S.t+2*H,3);}say(l,r.x,{ai:1,...(r.slots?{b:l.pick.map(t=>['slot:'+t,wd(t)+', '+dm(t)+', '+hm(t)])}:{}),...(r.link?{link:r.link}:{})});ev('srv','pwa','Ответ пациенту');S.say=r.kz?'Пациент написал по-казахски и получил ответ на казахском.':r.slots?'ИИ предложил свободное время из расписания. Нажмите вариант в телефоне.':'Ответ за несколько секунд, по прайсу и правилам клиники.';});
+  run(s);},
+ reply(id,text){text=text.trim();const l=lead(id);if(!text||!l)return;run([()=>{S.t+=2*M;say(l,text,{who:'Администратор'});l.human=false;l.answered=true;ev('pan','pwa','Администратор ответил из панели');S.say='Администратор отвечает с рабочего места, пациент видит это в том же чате WhatsApp.';}]);}
+};
+function intake(l){const s=[];
+ if(isOn('autoreply'))s.push(()=>{S.t+=M;tplTo(l,'autoreply');S.say=open(S.t)?'Пациент получил ответ через минуту и не ушёл искать другую клинику.':'Клиника закрыта, но пациент уже получил ответ. Утром администратор увидит готовую заявку.';});
+ if(isOn('notify'))s.push(()=>adm('Новая заявка №'+l.id+'\n'+l.name+', '+l.phone+'\nЖелаемое время: '+when(l)+'\nОткуда: '+l.source,{b:S.pkg==='start'?null:[['panel','Открыть в панели']],ev:'Администратору: новая заявка'}));
+ return s;}
+/* заготовленные ответы вместо настоящего ИИ */
+function brain(x){const s=x.toLowerCase();
+ const kz=/[әғқңөұүһі]/.test(s)||/салем|саламат|канша|багасы|жазыл/.test(s);
+ if(/отек|отёк|опух|кров|температур|сильн.*бол|бол(ит|ь)|ауыр|остр/.test(s))return kz?{hand:'Срочно: острая боль',x:'Түсіндім. Хабарламаңызды әкімшіге жібердім. Тез хабарласу үшін: '+PHONE+'. Бетіңіз ісінсе немесе тыныс алу қиындаса, 103-ке қоңырау шалыңыз.'}:{hand:'Срочно: острая боль',x:'Понимаю. Передал ваше сообщение администратору. Быстрее всего позвонить: '+PHONE+'. Если отекает лицо, трудно дышать или глотать, звоните 103.'};
+ if(kz){if(/қанша|канша|баға|багасы/.test(s))return {kz:1,x:'Сәлеметсіз бе! Алғашқы кеңес тегін. Емдеу бағасын дәрігер тексергеннен кейін айтады. Кеңеске жазайын ба?'};
+  if(/жазыл|жазайын|иә/.test(s))return {kz:1,slots:1,x:'Өзіңізге ыңғайлы уақытты таңдаңыз:'};
+  if(/уақыт|сағат|қайда|мекен|адрес|жұмыс/.test(s))return {kz:1,x:'Сәлеметсіз бе! Клиника күн сайын 10:00-ден 20:00-ге дейін жұмыс істейді. Мекенжайымыз: Алматы, Төле би көшесі, 221. Қабылдауға жазылғыңыз келе ме?'};
+  return {kz:1,hand:'Вопрос на казахском',x:'Сұрағыңызды әкімшіге жібердім, жақын арада жауап береді.'};}
+ if(/человек|оператор|администратор|жалоб/.test(s))return {hand:'Просит человека',x:'Сейчас позову администратора, он ответит здесь же.'};
+ if(/работает|график|выходн|до скольки|открыт|открыв|закрыв/.test(s))return {x:'Работаем ежедневно с 10:00 до 20:00, без выходных.'};
+ if(/сколько|цен|стоим|стоит|прайс/.test(s)){const K=[['имплант',3],['брекет',4],['чистк',7],['гигиен',7],['удал',6],['корон',5],['протез',5],['кариес',2],['пломб',2],['консульт',0]].find(k=>s.includes(k[0]));
+  if(!K)return {x:'Первая консультация бесплатная. Цену лечения врач назовёт после осмотра. Какая услуга вас интересует?'};
+  const v=S.services[K[1]];return {x:K[1]===0?'Первая консультация: '+price(v).toLowerCase()+'. Подобрать время?':v[2]?v[0]+': '+v[2]+'. Точный план врач составит на консультации. Подобрать время?':v[0]+': точную сумму врач назовёт после осмотра, она зависит от объёма работы. Первая консультация бесплатная. Подобрать время?'};}
+ if(/запис|запиш|приём|прием|подобр|врем|^да([ ,.!]|$)/.test(s))return {slots:1,x:'Вот ближайшее свободное время на консультацию:'};
+ if(/адрес|где|находит|добрат|парков/.test(s))return {link:'map',x:'Мы на улице Толе би, 221 (Тастак-3). Рядом есть парковка.'};
+ if(/оплат|карт|рассроч|kaspi|каспи|qr/.test(s))return {x:'Принимаем карты, наличные и оплату по QR. Про рассрочку уточнит администратор. Записать вас на консультацию?'};
+ if(/врач|доктор/.test(s))return {x:'У нас принимают: '+DOCS.join(', ')+'. Могу подобрать время к любому врачу.'};
+ if(/спасибо|рахмет/.test(s))return {x:'Пожалуйста! Если появятся вопросы, пишите.'};
+ if(/^(здравств|привет|добр)/.test(s)&&s.length<30)return {x:'Здравствуйте! Это Meir Dental. Помогу с ценами, адресом и записью. Что вас интересует?'};
+ return {hand:'Вопрос без готового ответа',x:'Уточню у администратора, он ответит здесь же.'};}
+/* расписание */
+const hash=(d,t)=>{let h=DOCS.indexOf(d)*31+Math.round(t/H)*17;h^=h>>3;return (h*2654435761>>>0)%100;};
+function slot(doc,t){const l=S.leads.find(x=>x.slot===t&&x.doctor===doc&&!['cancelled','noshow','chat'].includes(x.status));return l?{l}:hash(doc,t)<34?{busy:1}:null;}
+function free(doc,from,n){const r=[];for(let d=0;d<14&&r.length<n;d++)for(let h=10;h<20&&r.length<n;h++){const t=at(from,d,h);if(t>=from&&!slot(doc,t)){if(r.length&&t-r[r.length-1]<2*H)continue;r.push(t);}}return r;}
+/* что логично показать дальше */
+const AI=[['Здравствуйте! Сколько стоит поставить имплант?','Пациент спрашивает цену'],['Жұмыс уақытыңыз қандай?','Вопрос на казахском'],['Запишите меня на консультацию','Пациент хочет записаться']];
+function jobs(){return S.jobs.filter(j=>j.k==='summary'?isOn('summary'):isOn(j.k)).sort((a,b)=>a.t-b.t);}
+function nextStep(){const l=cur();
+ if(S.sc==='pain'&&!l)return {t:'Пациент пишет про боль',f:()=>A.write('Очень сильно болит зуб, что делать?')};
+ if(l&&l.human)return S.pkg==='start'?null:{t:'Администратор отвечает',f:()=>A.reply(l.id,S.sc==='pain'?'Здравствуйте! Можем принять вас сегодня. Через сколько сможете подъехать на Толе би, 221?':'Здравствуйте! Это администратор Meir Dental. Сейчас всё подскажу.')};
+ if(l&&l.pick){const b=l.pick[0];return {t:'Пациент выбирает время',f:()=>A.tap(l.id,'slot:'+b,wd(b)+', '+dm(b)+', '+hm(b))};}
+ if(S.sc==='ai'&&(!l||l.status==='chat')&&S.aiStep<AI.length){const a=AI[S.aiStep];return {t:a[1],f:()=>{S.aiStep++;A.write(a[0]);}};}
+ if(!l)return {t:'Пациент оставляет заявку',f:()=>A.book(sample())};
+ if(S.pkg==='start'||l.status==='chat')return null;
+ if(l.status==='new')return {t:'Администратор записывает пациента',f:()=>A.confirm(l.id)};
+ if(l.wait){const k=S.sc==='move'&&!l.moved?['move','Перенести']:S.sc==='cancel'?['cancel','Отменить']:['yes','Приду'];return {t:'Пациент нажимает «'+k[1]+'»',f:()=>A.tap(l.id,k[0],k[1])};}
+ const j=jobs()[0],vt=['confirmed','agreed'].includes(l.status)?l.slot+45*M:Infinity;
+ if(j&&j.t<vt){const n={summary:'вечерняя сводка',r24:'за 24 часа до визита',r2:'за 2 часа до визита',review:'3 часа после визита',recall:'прошло полгода'}[j.k];return {t:'Перемотать: '+n,f:()=>A.job(j)};}
+ if(vt<Infinity)return {t:'Пациент пришёл на приём',f:()=>A.visit(l.id,true)};
+ return null;}
+function sample(){const d=DOCS[0];return {name:'Айгерим',phone:'+7 701 000 00 00',service:S.services[0][0],doctor:d,slot:free(d,at(S.t,2,12),1)[0]};}
+function reset(pkg,sc){gen++;q=[];busy=false;typing=false;const keep={tpl:S.tpl,services:S.services};S=Object.assign(fresh(pkg||S.pkg,sc||S.sc),keep);save();}
+return {get S(){return S;},set onDraw(f){draw=f;},set onPulse(f){pulse=f;},get busy(){return busy;},get typing(){return typing;},fast:false,A,DOCS,RULES,PK,LV,TPL,TNAME,MSG,ST,GIS,PHONE,at,hm,dm,wd,esc,price,isOn,pkgRules,open,save,lead,cur,fill,slot,free,nextStep,reset,fresh,first,when,H,M,D};
+})();
+const UI=(()=>{
+const {esc,hm,dm,wd,H,M,D,DOCS,RULES,PK,LV}=MD;
+let view=null,root=null,ph='site',sec='leads',sel='wa',tp='autoreply',tech=false,auto=false,autoT=0,bk=blank(),seen=0,qrm='site',flow='',chatId=null,schD=0,realK='r24',realP='',realN='Айгерим';
+function blank(){return {name:'',phone:'',service:'',doctor:'',day:0,slot:0,ok:false,err:'',done:0};}
+const cache=new WeakMap();
+function put(el,h){if(!el||cache.get(el)===h)return false;const a=document.activeElement,k=el.contains(a)&&a.dataset?a.dataset.k:null;let p=null;try{p=a.selectionStart;}catch(e){}
+ el.innerHTML=h;cache.set(el,h);if(k){const n=el.querySelector('[data-k="'+k+'"]');if(n){n.focus({preventScroll:true});try{if(p!=null)n.setSelectionRange(p,p);}catch(e){}}}return true;}
+const $=s=>root&&root.querySelector(s);
+const pill=s=>{const x=MD.ST[s];return `<span class="pill" style="background:${x[1]};color:${x[2]}">${x[0]}</span>`;};
+const seg=(act,cur,opts)=>`<div class="seg">${opts.map(o=>`<button type="button" data-a="${act}" data-v="${o[0]}" aria-pressed="${o[0]===cur}">${o[1]}</button>`).join('')}</div>`;
+
+/* ---------- форма записи: одна и та же на сайте и в телефоне ---------- */
+function booking(){const S=MD.S;
+ if(bk.done){const l=MD.lead(bk.done);if(l)return `<div class="bk"><div class="okb"><div class="ic">✓</div><h3>Заявка №${l.id} принята</h3><p>${esc(MD.first(l.name))}, желаемое время: ${MD.when(l)}. ${S.rules.autoreply?'Ответ уже в WhatsApp.':'Администратор свяжется с вами.'}</p></div>${view==='site'?'<a class="btn p" href="#live">Показать, что произошло дальше</a>':''}<button type="button" class="btn q" data-a="bk-new">Новая заявка</button></div>`;}
+ const doc=bk.doctor||DOCS[0],days=[0,1,2,3,4].map(d=>MD.at(S.t,d,10)).filter(t=>MD.at(t,0,19)>S.t+H);
+ const day=days.find(t=>t===bk.day)||days[0];const tms=[];for(let h=10;h<20;h++)tms.push(MD.at(day,0,h));
+ return `<div class="bk"><div class="two"><label class="f">Имя<input data-k="bk-name" data-b="name" value="${esc(bk.name)}" autocomplete="off" placeholder="Как к вам обращаться"></label><label class="f">Телефон<input type="tel" data-k="bk-phone" data-b="phone" value="${esc(bk.phone)}" autocomplete="off" placeholder="+7"></label>
+ <label class="f">Услуга<select data-k="bk-service" data-b="service">${S.services.map(s=>`<option${s[0]===bk.service?' selected':''}>${esc(s[0])}</option>`).join('')}</select></label>
+ <label class="f">Врач<select data-k="bk-doctor" data-b="doctor">${DOCS.map(d=>`<option${d===doc?' selected':''}>${d}</option>`).join('')}</select></label></div>
+ <div><b>Желаемый день</b><div class="days">${days.map(t=>`<button type="button" class="day" data-a="bk-day" data-v="${t}" aria-pressed="${t===day}">${wd(t)}, ${dm(t)}</button>`).join('')}</div></div>
+ <div><b>Желаемое время</b><div class="tms">${tms.map(t=>`<button type="button" class="tm" data-a="bk-slot" data-v="${t}" aria-pressed="${t===bk.slot}"${t<S.t+H||MD.slot(doc,t)?' disabled':''}>${hm(t)}</button>`).join('')}</div></div>
+ <label class="ck"><input type="checkbox" data-b="ok" data-k="bk-ok"${bk.ok?' checked':''}><span>Согласен на обработку персональных данных и сообщения о записи в WhatsApp</span></label>
+ ${bk.err?`<div class="er" role="alert">${bk.err}</div>`:''}<button type="button" class="btn p" data-a="bk-send"${MD.busy?' disabled':''}>Отправить заявку</button></div>`;}
+function sendBk(){const S=MD.S;bk.err='';const doc=bk.doctor||DOCS[0];
+ if(bk.name.trim().length<2)bk.err='Напишите имя.';else if(bk.phone.replace(/\D/g,'').length<10)bk.err='Проверьте номер: нужно 11 цифр.';else if(!bk.slot||bk.slot<S.t+H||MD.slot(doc,bk.slot))bk.err='Выберите свободное время.';else if(!bk.ok)bk.err='Отметьте согласие: без него заявку отправить нельзя.';
+ if(bk.err)return draw();
+ const d={name:bk.name,phone:bk.phone,service:bk.service||S.services[0][0],doctor:doc,slot:bk.slot,source:'Сайт'};bk.done=S.next;ph='site';MD.A.book(d);}
+
+/* ---------- чаты ---------- */
+const LINK={cal:l=>{const z=t=>new Date(t).toISOString().replace(/[-:]|\.\d+/g,'');return `<a target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=${encodeURIComponent('Визит в Meir Dental')}&amp;dates=${z(l.slot)}/${z(l.slot+H)}&amp;location=${encodeURIComponent('Алматы, Толе би, 221')}">Добавить в календарь</a>`;},map:()=>`<a target="_blank" rel="noopener" href="${MD.GIS}">Маршрут в 2ГИС</a>`,review:()=>`<a target="_blank" rel="noopener" href="${MD.GIS}/tab/reviews">Оставить отзыв в 2ГИС</a>`};
+function msgs(list,me,l,act){let last='';return list.map((m,i)=>{const d=dm(m.t),h=d!==last?`<div class="dt">${d}</div>`:'';last=d;const mine=m.f===me;
+ const key=(l?l.id:'a')+'-'+i;
+ return h+`<div class="b${mine?' me':''}">${m.ai&&me==='b'?'<span class="who">ИИ</span>':''}${m.who&&me==='b'?`<span class="who">${m.who}</span>`:''}${esc(m.x)}${m.link?'\n'+LINK[m.link](l||MD.lead(m.lid)):''}<small>${hm(m.t)}${mine?' ✓✓':''}</small></div>`+
+ (m.b?`<div class="wbs">${m.b.map(b=>`<button type="button" class="wb${act&&!m.done&&b[0]!=='panel'?' hot':''}" ${act&&!m.done&&!MD.busy||b[0]==='panel'?`data-a="${b[0]==='panel'?'panel':'tap'}" data-v="${b[0]}" data-l="${esc(b[1])}" data-id="${l?l.id:''}"`:'disabled'}>${esc(b[1])}</button>`).join('')}</div>`:'');}).join('');}
+const head=(i,n,s)=>`<div class="wa-h"><i>${i}</i><div><b>${esc(n)}</b><span>${s}</span></div></div>`;
+function phone(){const l=MD.cur();
+ if(ph==='site')return `<div class="scr"><div class="st-h"><span>Meir Dental</span><span style="color:#2F4FA3">Запись</span></div><div class="st-b" data-sc="bk">${booking()}</div></div>`;
+ return `<div class="scr">${head('MD','Meir Dental',MD.typing?'печатает…':'чат клиники')}<div class="wa-b" data-sc="pat">${l&&l.chat.length?msgs(l.chat,'p',l,true):`<div class="empty">Здесь появятся сообщения клиники.<br>Можно и самому написать в чат.</div>`}</div><form class="wa-i" data-f="write"><input data-k="pw" name="t" autocomplete="off" aria-label="Сообщение от пациента" placeholder="Сообщение от пациента"><button aria-label="Отправить">➤</button></form></div>`;}
+const admPhone=()=>`<div class="scr">${head('MD','Meir Dental · система','уведомления администратору')}<div class="wa-b" data-sc="ad">${MD.S.admin.length?msgs(MD.S.admin,'x',null,false):'<div class="empty">Пока тихо.<br>Новая заявка придёт сюда.</div>'}</div></div>`;
+
+/* ---------- живая демонстрация ---------- */
+const SC=[['normal','Обычный путь'],['night','Заявка ночью'],['move','Перенос'],['cancel','Отмена'],['ai','Вопросы к ИИ'],['pain','Острая боль']];
+const NODES={site:[70,38,'Сайт'],pwa:[70,172,'WhatsApp пациента'],srv:[250,105,'Сервер клиники'],awa:[430,38,'WhatsApp админа'],pan:[430,172,'Админ-панель'],ai:[250,24,'ИИ'],sch:[250,186,'Расписание']};
+function diagram(){const w=k=>k==='srv'?132:k==='ai'?64:k==='sch'?110:136,h=k=>k==='srv'?50:36;
+ return `<svg viewBox="0 0 500 210" role="img" aria-label="Схема: сайт и WhatsApp пациента соединены с сервером клиники, он связан с ИИ, расписанием, админ-панелью и WhatsApp администратора">${Object.entries(NODES).filter(n=>n[0]!=='srv').map(([k,n])=>`<line data-e="${k}" x1="${n[0]}" y1="${n[1]}" x2="250" y2="105"/>`).join('')}<g class="dots"></g>${Object.entries(NODES).map(([k,n])=>`<g data-n="${k}" class="${k==='srv'?'srv':''}"><rect x="${n[0]-w(k)/2}" y="${n[1]-h(k)/2}" width="${w(k)}" height="${h(k)}" rx="10"/><text x="${n[0]}" y="${n[1]+4.5}">${n[2]}</text></g>`).join('')}</svg>`;}
+let offT;
+MD.onPulse=(a,b)=>{if(view!=='live')return;const s=$('.dg svg');if(!s)return;s.querySelectorAll('.on').forEach(e=>e.classList.remove('on'));const path=a==='srv'||b==='srv'?[a,b]:[a,'srv',b];
+ path.forEach(n=>s.querySelector(`[data-n=${n}]`).classList.add('on'));path.filter(n=>n!=='srv').forEach(n=>s.querySelector(`[data-e=${n}]`).classList.add('on'));
+ clearTimeout(offT);offT=setTimeout(()=>s.querySelectorAll('.on').forEach(e=>e.classList.remove('on')),2600);
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('r',6);c.setAttribute('fill','#E8A33D');s.querySelector('.dots').append(c);
+ c.animate(path.map(n=>({transform:`translate(${NODES[n][0]}px,${NODES[n][1]}px)`})),{duration:700,easing:'ease-in-out'}).onfinish=()=>c.remove();};
+function panel(){const S=MD.S,l=MD.cur();
+ if(S.pkg==='start')return `<h3>Пакет «Старт»</h3><p>Админ-панели в этом пакете нет: заявка приходит администратору в WhatsApp, дальше он ведёт пациента сам. Переключите на «Стандарт», чтобы увидеть разницу.</p>`;
+ if(!l)return `<h3>Админ-панель</h3><p>Здесь появится карточка пациента. Заполните форму в телефоне слева или нажмите «Дальше».</p>`;
+ const b=MD.busy?' disabled':'';
+ return `<div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><h3 style="margin:0">№${l.id} · ${esc(l.name)}</h3>${pill(l.status)}</div>
+ <dl><dt>Телефон</dt><dd>${esc(l.phone)}</dd><dt>Услуга</dt><dd>${esc(l.service)}</dd><dt>Врач</dt><dd>${esc(l.doctor)}</dd><dt>Время</dt><dd>${l.slot?MD.when(l):'ещё не выбрано'}</dd><dt>Откуда</dt><dd>${esc(l.source)}</dd></dl>
+ <div class="acts">${l.status==='new'?`<button type="button" class="btn p sm hot" data-a="confirm" data-id="${l.id}"${b}>Записать</button>`:''}${['confirmed','agreed'].includes(l.status)?`<button type="button" class="btn sm" data-a="came" data-id="${l.id}"${b}>Пришёл</button><button type="button" class="btn sm q" data-a="miss" data-id="${l.id}"${b}>Не пришёл</button>`:''}<a class="btn sm q" href="#admin">Вся админ-панель</a></div>
+ ${l.chat.length?`<form class="rp" data-f="reply" data-id="${l.id}"><input name="t" data-k="rp" autocomplete="off" aria-label="Ответ пациенту" placeholder="${l.human?'Пациент ждёт ответа человека':'Написать пациенту из панели'}"><button class="btn sm${l.human?' p hot':''}">Ответить</button></form>`:''}`;}
+const NN={site:'Сайт',pwa:'WhatsApp пациента',srv:'Сервер',awa:'WhatsApp админа',pan:'Админ-панель',ai:'ИИ',sch:'Расписание'};
+function logs(){const S=MD.S;return S.log.length?`<ul class="log">${S.log.slice(0,tech?10:8).map(e=>`<li><time>${dm(e.t).split(' ')[0]} ${dm(e.t).split(' ')[1].slice(0,3)}, ${hm(e.t)}</time><span class="r">${NN[e.a]} → ${NN[e.b]}</span><span>${esc(e.text)}</span>${tech&&e.api?`<pre>${esc(e.api)}</pre>`:''}</li>`).join('')}</ul>`:'<p class="mut" style="margin-top:8px">Журнал пуст: ещё ничего не произошло.</p>';}
+const qr=t=>{const q=qrcode(0,'M');q.addData(unescape(encodeURIComponent(t)));q.make();return q.createSvgTag({cellSize:4,margin:12,scalable:true});};
+function realMsg(){const S=MD.S,l=MD.cur(),base=l&&l.slot?l:{doctor:DOCS[0],slot:MD.at(Date.now(),1,12)};return MD.fill(realK,{...base,name:realN.trim()||'Здравствуйте'})+({review:'\n'+MD.GIS+'/tab/reviews',r2:'\n'+MD.GIS}[realK]||'');}
+function real(){const n=realP.replace(/\D/g,'').replace(/^8(?=\d{10}$)/,'7'),ok=/^\d{11,15}$/.test(n),link='https://wa.me/'+n+'?text='+encodeURIComponent(realMsg());
+ const url=/^https?:/.test(location.protocol)?location.href.split('#')[0]+'#'+qrm:'';
+ return `<div class="card"><h2>Отправить настоящее сообщение</h2><p>Впишите номер клиента: он получит это сообщение на свой телефон прямо на встрече.</p>
+ <label>Номер с кодом страны<input type="tel" data-u="realP" data-k="rlp" value="${esc(realP)}" placeholder="+7 701 000 00 00"></label><label>Имя<input data-u="realN" data-k="rln" value="${esc(realN)}"></label><label>Сообщение<select data-u="realK" data-k="rlk">${Object.entries(MD.MSG).map(([k,v])=>`<option value="${k}"${k===realK?' selected':''}>${v[0].toUpperCase()+v.slice(1)}</option>`).join('')}</select></label>
+ <div class="pv"><div class="b">${esc(realMsg())}</div></div>${ok?`<a class="btn p" target="_blank" rel="noopener" href="${esc(link)}">Открыть в WhatsApp</a>`:'<button class="btn p" disabled>Сначала впишите номер</button>'}
+ <p class="mut" style="margin-top:10px">Уйдёт с вашего WhatsApp, отправку подтверждаете вы. Кнопки «Приду» и «Перенести» и автоматическая отправка появятся после подключения номера клиники к WhatsApp API.</p></div>
+ <div class="card"><h2>Открыть на телефоне клиента</h2><p>Клиент наводит камеру и сам проходит путь пациента.</p><div style="margin-top:12px">${seg('qrm',qrm,[['live','Демонстрация'],['site','Сайт клиники']])}</div>
+ <div class="qr">${url?qr(url):''}<div><p>${url?'На телефоне откроется отдельная копия демо: заявки оттуда не появятся на этом экране.':'QR-код появится, когда страница открыта по адресу в интернете.'}</p></div></div>
+ <h3 style="margin-top:22px">Показать на двух экранах</h3><p>Откройте админ-панель во втором окне этого браузера. Заявка с сайта появится в ней сразу, без обновления страницы.</p><a class="btn" style="margin-top:12px" target="_blank" href="#admin">Админ-панель в новом окне</a></div>`;}
+function director(){const S=MD.S,n=MD.nextStep();const end=S.pkg==='start'?'«Старт» заканчивается здесь: дальше всё вручную. Переключите пакет, чтобы сравнить.':'Сценарий пройден. Выберите другой или начните заново.';
+ return `<div class="clk"><b>${hm(S.t)}</b><span>${wd(S.t)}, ${dm(S.t)} · время в демо</span></div><div class="say" aria-live="polite">${esc(S.say||(S.sc==='night'?'Поздний вечер, клиника закрыта. Пациент открыл сайт.':'Заполните форму в телефоне слева или нажимайте «Дальше», и демо пройдёт путь пациента само.'))}${!n&&!MD.busy?' '+end:''}</div>
+ <div class="do">${n||MD.busy?`<button type="button" class="btn p" data-k="nx" data-a="next"${MD.busy?' aria-disabled="true"':''}>${MD.busy?'Выполняется…':'Дальше: '+n.t[0].toLowerCase()+n.t.slice(1)}</button>`:`<button type="button" class="btn p" data-a="reset">Начать заново</button>`}<button type="button" class="btn g" data-a="auto" data-k="au" aria-pressed="${auto}">${auto?'Пауза':'Автопоказ'}</button></div>`;}
+function drawLive(){const S=MD.S;
+ put($('#lv-c'),`<div class="g"><span class="lb">Сценарий</span>${seg('sc',S.sc,SC)}</div><div class="g"><span class="lb">Пакет</span>${seg('pkg',S.pkg,Object.entries(PK))}<button type="button" class="btn q sm" data-a="reset">Сбросить</button></div>`);
+ put($('#lv-d'),director());
+ put($('#lv-ph'),`<span>Телефон пациента</span>${seg('ph',ph,[['site','Сайт'],['wa','WhatsApp']])}`);
+ scr('#lv-p',phone());scr('#lv-a',admPhone());put($('#lv-n'),panel());put($('#lv-l'),logs());put($('#lv-r'),real());
+ const off={ai:!S.rules.ai,pan:S.pkg==='start',sch:S.pkg==='start'};['ai','pan','sch'].forEach(k=>root.querySelectorAll(`.dg [data-n=${k}],.dg [data-e=${k}]`).forEach(e=>e.classList.toggle('off',off[k])));}
+/* прокрутка чата вниз и сохранение набранного текста */
+function scr(s,h){const el=$(s);if(!el)return;const inp=el.querySelector('input[name=t]'),v=inp?inp.value:'',o=el.querySelector('[data-sc]'),k=o&&o.dataset.sc,y=o?o.scrollTop:0,cnt=el.querySelectorAll('.b').length;
+ if(!put(el,h))return;const i2=el.querySelector('input[name=t]');if(i2&&v)i2.value=v;const n=el.querySelector('[data-sc]');if(!n)return;const B=n.querySelectorAll('.b');
+ if(n.dataset.sc==='bk')n.scrollTop=k==='bk'&&!bk.done?y:0;else{n.scrollTop=n.scrollHeight;if(B.length>cnt&&cnt+3>=B.length)B[B.length-1].classList.add('new');}}
+function live(){return `<div class="md lv"><h1 class="sr">Живая демонстрация</h1>
+ <div class="lv-top" id="lv-c"></div><div class="dir" id="lv-d"></div>
+ <div class="stage"><section><div class="col-h" id="lv-ph"></div><div class="ph" id="lv-p"></div></section>
+ <section><div class="col-h">Что делает система</div><div class="card dg">${diagram()}</div><div class="card pl" id="lv-n"></div></section>
+ <section class="ad"><div class="col-h">Телефон администратора</div><div class="ph" id="lv-a"></div></section></div>
+ <div class="card" style="margin-top:18px"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center"><h2 style="margin:0">Журнал событий</h2><label class="mut" style="display:flex;gap:8px;align-items:center;min-height:44px"><input type="checkbox" data-a="tech" style="width:20px;height:20px"${tech?' checked':''}>Показать запросы к API</label></div><div id="lv-l"></div></div>
+ <div class="real" id="lv-r"></div></div>`;}
+
+/* ---------- интеграции ---------- */
+const IN={
+ site:['Сайт и форма записи','Заявки 24/7','start','l','Пациент выбирает услугу, врача и желаемое время. Заявка попадает в базу, а не в личный чат.',['Имя, телефон, услуга, желаемое время','Согласие на обработку данных','Откуда пришёл пациент'],['Прайс, фото врачей и клиники','Номер и дата лицензии'],'POST /api/requests\n{\n "source": "Сайт",\n "slot": "2026-12-17T12:00",\n "consent": true\n}'],
+ gis:['2ГИС','Переходы и отзывы','standard','l','В карточку клиники ставим ссылку на сайт с меткой. После визита система просит оставить отзыв в этой же карточке.',['Метка «2ГИС» у каждой заявки с этой ссылки','Обратно: ссылка на форму отзыва'],['Доступ к карточке клиники в 2ГИС'],'https://сайт-клиники.kz/?utm_source=2gis'],
+ ig:['Instagram','Ссылка в профиле и сторис','standard','l','Пациент переходит из профиля на запись, и в заявке видно, что он из Instagram. Переписку в директе этот способ не забирает.',['Метка «Instagram» у заявки'],['Доступ к профилю @meir.dental'],'https://сайт-клиники.kz/?utm_source=instagram'],
+ ads:['Google Реклама','Сколько стоит заявка','pro','l','Сайт передаёт в рекламу факт заявки. Видно, какое объявление приводит пациентов, а какое тратит бюджет.',['Номер клика и факт заявки','Без имени, телефона и диагноза'],['Рекламный аккаунт клиники','Бюджет клиника платит Google сама'],'event: generate_lead\ncampaign: implant_almaty'],
+ wa:['WhatsApp Business API','Сообщения и кнопки','start','r','Официальное подключение номера клиники через Meta. В «Старт» сообщения получает администратор, в «Стандарт» и «Про» ещё и пациент.',['Уходят: подтверждение, напоминания, просьба об отзыве','Приходят: нажатия кнопок и ответы пациента','Статус: доставлено, прочитано'],['Отдельный номер для WhatsApp','Данные компании для проверки в Meta'],'POST /messages\n{\n "type": "template",\n "template": {\n  "name": "reminder_24h",\n  "language": {"code": "ru"}\n }\n}'],
+ pan:['Админ-панель и база','Сервер в Казахстане','standard','r','Все заявки, переписка и статусы в одном окне. База принадлежит клинике, каждый день делается копия.',['Заявки из всех источников','Цены из панели сразу меняются на сайте','Журнал: что и когда отправлено'],['Один ответственный администратор','Час на обучение'],'GET /api/requests?status=new'],
+ mis:['Расписание или МИС','Без двойного ввода','pro','r','Если клиника уже ведёт запись в программе (например, MacDent или Dentist Plus), система берёт оттуда свободное время и возвращает новые записи.',['Из МИС: свободное время врачей','В МИС: новая запись, перенос, отмена'],['Название программы и доступ к ней','Проверяем до договора: открыт ли у этой программы обмен данными'],'GET  /schedule?doctor=1&date=2026-12-17\nPOST /appointments'],
+ ai:['ИИ-администратор','Ответы в WhatsApp 24/7','pro','r','Отвечает о ценах, адресе, графике и предлагает время, на русском и казахском. Диагнозов не ставит: жалобы и сложные вопросы передаёт человеку.',['Получает: вопрос и правила клиники','Возвращает: ответ или «позвать человека»'],['Частые вопросы и готовые ответы','Список тем, где нужен только человек'],'вопрос → прайс и правила клиники → ответ\n           ↳ боль, жалоба → администратор']};
+const lvl=p=>`<span class="pill" style="background:${{start:'#E6ECEA',standard:'#DCE8FB',pro:'#E9E4F6'}[p]};color:${{start:'#3B474C',standard:'#1D4597',pro:'#4A3487'}[p]}">${p==='pro'?'Только «Про»':'С пакета «'+PK[p]+'»'}</span>`;
+const CAT={autoreply:['Через минуту после заявки','служебное'],confirm:['Администратор поставил время','служебное'],r24:['За сутки до визита','служебное'],r2:['За 2 часа до визита','служебное'],review:['Через 3 часа после визита','категорию решает Meta'],recall:['Через полгода','рекламное, дороже']};
+function integ(){const side=s=>Object.entries(IN).filter(x=>x[1][3]===s).map(([k,x])=>`<button type="button" class="node" data-n="${k}" data-a="sel" data-v="${k}" data-k="n-${k}" aria-pressed="${k===sel}"><b>${x[0]}</b>${x[1]}</button>`).join('');
+ const x=IN[sel],t=tp;const l={name:'Айгерим',doctor:DOCS[0],slot:MD.at(Date.now(),1,12)};
+ return `<div class="md"><h1>Что с чем соединяется</h1><p>Нажмите на сервис: увидите, какие данные он отдаёт и получает и что нужно от клиники.</p>
+ <div class="hub"><svg aria-hidden="true"></svg><div class="cl">${side('l')}</div><div class="core" data-n="core"><b>Сервер клиники</b>Принимает заявки, хранит базу, по расписанию отправляет сообщения</div><div class="cl cr">${side('r')}</div></div>
+ <div class="card det" aria-live="polite"><div><div style="display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:8px"><h2 style="margin:0">${x[0]}</h2>${lvl(x[2])}</div><p>${x[4]}</p><h3>Какие данные идут</h3><ul>${x[5].map(i=>`<li>${i}</li>`).join('')}</ul></div><div><h3 style="margin-top:0">Что нужно от клиники</h3><ul>${x[6].map(i=>`<li>${i}</li>`).join('')}</ul><h3>Как выглядит обмен</h3><pre class="code">${esc(x[7])}</pre></div></div>
+ <div class="g2"><section><h2>Какие сообщения получает пациент</h2><p>Вне открытого диалога WhatsApp разрешает компании писать только по шаблонам, которые одобрила Meta. Услуги и диагнозы в шаблоны не пишем.</p><div class="tps">${Object.entries(CAT).map(([k,c])=>`<button type="button" class="tp" data-a="tp" data-v="${k}" data-k="tp-${k}" aria-pressed="${k===t}"><div>${MD.MSG[k][0].toUpperCase()+MD.MSG[k].slice(1)}<span>${c[0]}</span></div><span>${c[1]}</span></button>`).join('')}</div></section>
+ <div class="ph" style="height:460px"><div class="scr">${head('MD','Meir Dental','чат клиники')}<div class="wa-b">${msgs([{f:'b',x:MD.fill(t,l),t:t==='recall'?l.slot+182*D:t==='review'?l.slot+4*H:t==='r2'?l.slot-2*H:l.slot-D,...(t==='r24'?{b:[['yes','Приду'],['move','Перенести'],['cancel','Отменить']]}:{}),...({confirm:{link:'cal'},r2:{link:'map'},review:{link:'review'}}[t]||{})}],'p',l,false)}</div></div></div></div>
+ <div class="ru"><div class="card"><h2>Правила WhatsApp</h2><ul class="stp"><li>Пациент написал сам: 24 часа клиника может отвечать свободным текстом.</li><li>Прошло больше 24 часов: только одобренный шаблон.</li><li>Под сообщением до трёх кнопок быстрого ответа.</li><li>Нужно согласие пациента, поэтому в форме есть галочка.</li><li>Meta берёт плату за сообщения. Она уже заложена в подписку.</li></ul></div>
+ <div class="card"><h2>Как подключаем</h2><ol class="stp"><li>Клиника выделяет номер, который не нужен в обычном WhatsApp.</li><li>Создаём аккаунт компании в Meta и проходим проверку.</li><li>Согласуем тексты и отправляем шаблоны на одобрение.</li><li>Связываем номер с сервером клиники.</li><li>Прогоняем тестовые заявки и обучаем администратора.</li></ol><a class="btn p" href="#live" style="margin-top:8px">Посмотреть в действии</a></div></div></div>`;}
+function wires(){const s=$('.hub>svg');if(!s)return;const R=s.getBoundingClientRect();if(!R.width)return;s.setAttribute('viewBox',`0 0 ${R.width} ${R.height}`);const c=$('.core').getBoundingClientRect();
+ s.innerHTML=Object.entries(IN).map(([k,x])=>{const n=$(`.node[data-n=${k}]`).getBoundingClientRect(),L=x[3]==='l',x1=(L?n.right:n.left)-R.left,y1=n.top+n.height/2-R.top,x2=(L?c.left:c.right)-R.left,y2=c.top+c.height/2-R.top,m=(x1+x2)/2;return `<path d="M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${x2} ${y2}" fill="none" stroke="${k===sel?'#2F4FA3':'#C3CED9'}" stroke-width="${k===sel?3.5:2}"/>`;}).join('');}
+
+/* ---------- админ-панель ---------- */
+const SEC=[['leads','Заявки'],['chats','Переписка'],['sched','Расписание врачей'],['pats','Пациенты'],['auto','Автоматизация'],['prices','Цены и услуги'],['rep','Отчёты']];
+const hd=(t,s,r='')=>`<div class="hd"><div><h1 style="font-size:26px">${t}</h1><div class="mut">${s}</div></div>${r}</div>`;
+function acts(l){const b=MD.busy?' disabled':'';return (l.status==='new'?`<button type="button" class="btn p sm" data-a="confirm" data-id="${l.id}"${b}>Записать</button>`:['confirmed','agreed'].includes(l.status)&&!l.seed?`<button type="button" class="btn sm" data-a="came" data-id="${l.id}"${b}>Пришёл</button> <button type="button" class="btn sm q" data-a="miss" data-id="${l.id}"${b}>Не пришёл</button>`:'')+(l.chat.length?` <button type="button" class="btn sm q" data-a="chat" data-id="${l.id}">Чат</button>`:'');}
+function admin(){const S=MD.S,L=S.leads,n=f=>L.filter(f).length;let h='';
+ if(sec==='leads')h=hd('Заявки','Все обращения в одном списке. Время в демо: '+dm(S.t)+', '+hm(S.t),`<button type="button" class="btn p" data-a="sim"${MD.busy?' disabled':''}>Прислать тестовую заявку</button>`)+`<div class="kp">${[['Всего заявок',L.length],['Ждут ответа',n(l=>l.status==='new'||l.human)],['Записаны',n(l=>['confirmed','agreed'].includes(l.status))],['Пришли',n(l=>l.status==='visited')]].map(k=>`<div class="card"><span class="mut">${k[0]}</span><b>${k[1]}</b></div>`).join('')}</div>
+ <div class="card tb"><table><thead><tr><th>Создана</th><th>Пациент</th><th>Услуга</th><th>Время приёма</th><th>Откуда</th><th>Статус</th><th>Действие</th></tr></thead><tbody>${L.map(l=>`<tr><td>${dm(l.made)}, ${hm(l.made)}</td><td><b>${esc(l.name)}</b><br><span class="mut">${esc(l.phone)}</span></td><td>${esc(l.service)}</td><td>${l.slot?MD.when(l):'не выбрано'}</td><td>${esc(l.source)}</td><td>${pill(l.status)}</td><td>${acts(l)}</td></tr>`).join('')}</tbody></table></div>`;
+ if(sec==='chats'){const C=L.filter(l=>l.chat.length),l=C.find(x=>x.id===chatId)||C[0];h=hd('Переписка','Сообщения WhatsApp по каждому пациенту')+(l?`<div class="ch"><div class="ls">${C.map(x=>`<button type="button" class="tp" data-a="chat" data-id="${x.id}" aria-pressed="${x===l}"><div>${esc(x.name)}<span>${esc(x.chat[x.chat.length-1].x.slice(0,32))}…</span></div>${x.human?'<span class="pill" style="background:#FDF0D5;color:#7A4B00">ждёт</span>':''}</button>`).join('')}</div><div class="bx">${head(esc(l.name[0]),l.name,esc(l.phone))}<div class="wa-b" data-sc="adm">${msgs(l.chat,'b',l,false)}</div><form class="wa-i" data-f="reply" data-id="${l.id}"><input name="t" data-k="ar" autocomplete="off" aria-label="Ответ пациенту" placeholder="Ответ пациенту"><button aria-label="Отправить">➤</button></form></div></div>`:'<div class="card"><p>Переписок пока нет. Пришлите тестовую заявку в разделе «Заявки».</p></div>');}
+ if(sec==='sched'){const day=MD.at(S.t,schD,0);h=hd('Расписание врачей','Синее: записи из этой системы. Зелёное: пациент подтвердил визит.',seg('sch',String(schD),[0,1,2,3,4].map(d=>[String(d),wd(MD.at(S.t,d,9))+', '+dm(MD.at(S.t,d,9))])))+`<div class="card tb"><table class="sch"><thead><tr><th>Врач</th>${Array.from({length:10},(_,i)=>`<th>${i+10}:00</th>`).join('')}</tr></thead><tbody>${DOCS.map(d=>`<tr><td>${d}</td>${Array.from({length:10},(_,i)=>{const x=MD.slot(d,day+(i+10)*H);return `<td><span class="x ${!x?'fr':x.l?(['agreed','visited'].includes(x.l.status)?'y':'m'):''}">${!x?'свободно':x.l?esc(MD.first(x.l.name)):'занято'}</span></td>`;}).join('')}</tr>`).join('')}</tbody></table></div><p class="mut" style="margin-top:10px">Занятые часы показаны для примера.${S.pkg==='pro'?'':' Обмен с программой клиники (МИС) входит в пакет «Про».'}</p>`;}
+ if(sec==='pats')h=hd('Пациенты','История обращений и согласие на сообщения')+`<div class="card tb"><table><thead><tr><th>Пациент</th><th>Телефон</th><th>Пришёл из</th><th>Последний статус</th><th>Сообщений</th><th>Согласие</th></tr></thead><tbody>${L.map(l=>`<tr><td><b>${esc(l.name)}</b></td><td>${esc(l.phone)}</td><td>${esc(l.source)}</td><td>${pill(l.status)}</td><td>${l.chat.length}</td><td>${l.status==='chat'?'написал сам':'есть'}</td></tr>`).join('')}</tbody></table></div>`;
+ if(sec==='auto')h=hd('Автоматизация','Выключите правило или измените текст, и следующее сообщение в демо уйдёт уже по-новому',seg('pkgr',S.pkg,Object.entries(PK)))+`<div class="card" style="padding-top:4px">${RULES.map((r,i)=>{const no=LV[r[3]]>LV[S.pkg];return `<div class="rl"${i?'':' style="border:0"'}><div><b>${r[1]}</b> ${no?lvl(r[3]):''}<div class="mut">${r[2]}</div></div><button type="button" class="sw" data-a="rule" data-v="${r[0]}" data-k="r-${r[0]}" aria-pressed="${!!S.rules[r[0]]}" aria-label="${r[1]}"></button>${MD.TPL[r[0]]?`<details data-d="${r[0]}"${flow===r[0]?' open':''}><summary>Текст сообщения</summary><textarea rows="5" data-t="${r[0]}" data-k="t-${r[0]}" aria-label="Текст: ${r[1]}">${esc(S.tpl[r[0]]??MD.TPL[r[0]])}</textarea><p class="mut">В рабочей версии новый текст шаблона заново проверяет Meta.</p></details>`:''}</div>`;}).join('')}</div>`;
+ if(sec==='prices')h=hd('Цены и услуги','Измените цену и откройте сайт: она уже обновилась, ИИ тоже отвечает по этому списку','<a class="btn p" href="#site">Открыть сайт</a>')+`<div class="card">${S.services.map((s,i)=>`<label class="fld" style="${i?'':'margin-top:0'}">${esc(s[0])}<input data-pr="${i}" data-k="p-${i}" value="${esc(s[2])}" placeholder="Цена после осмотра"></label>`).join('')}</div>`;
+ if(sec==='rep'){const by=['Сайт','2ГИС','Instagram','WhatsApp'].map(s=>[s,n(l=>l.source===s)]),mx=Math.max(1,...by.map(b=>b[1])),st=[['Заявки',L.length],['Записаны',n(l=>!['new','chat','cancelled'].includes(l.status))],['Пришли',n(l=>l.status==='visited')],['Не пришли',n(l=>l.status==='noshow')]],bar=(a,m)=>a.map(b=>`<div class="br"><span>${b[0]}</span><i style="width:${b[1]/m*100}%"></i><b>${b[1]}</b></div>`).join('');
+  h=hd('Отчёты','Считается по заявкам в этом демо')+`<div class="real" style="margin:0"><div class="card"><h2>Откуда приходят пациенты</h2>${bar(by,mx)}</div><div class="card"><h2>Что стало с заявками</h2>${bar(st,L.length||1)}</div></div><div class="card" style="margin-top:18px"><h2>Журнал действий</h2><div>${logs()}</div></div>`;}
+ const w=n(l=>l.status==='new'||l.human);
+ return `<div class="adm"><nav class="side" aria-label="Разделы админ-панели">${SEC.map(s=>`<button type="button" data-a="sec" data-v="${s[0]}" data-k="s-${s[0]}"${s[0]===sec?' aria-current="page"':''}>${s[1]}${s[0]==='leads'&&w?`<em>${w}</em>`:''}</button>`).join('')}<span class="sb" style="margin-top:auto;padding:16px 12px;color:#9FB0AD;font-size:13px">Данные для показа</span></nav><div class="am md" style="margin:0;max-width:none">${h}</div></div>`;}
+
+/* ---------- перерисовка и события ---------- */
+function draw(svc){if(!root||!root.isConnected)return;
+ if(view==='site'){put($('[data-booking]'),booking());if(svc===true&&mountSite)mountSite();}
+ else if(view==='live')drawLive();
+ else if(view==='integrations'){if(put(root,integ()))wires();}
+ else if(view==='admin'){const sc=$('[data-sc]');scr2(admin());}}
+function scr2(h){const inp=root.querySelector('input[name=t]'),v=inp?inp.value:'',sd=$('.side'),x=sd?sd.scrollLeft:0;if(!put(root,h))return;const i=root.querySelector('input[name=t]');if(i&&v)i.value=v;const n=$('[data-sc]');if(n)n.scrollTop=n.scrollHeight;if($('.side'))$('.side').scrollLeft=x;}
+let mountSite=null,lastChat='';
+MD.onDraw=svc=>{const l=MD.cur(),k=l?l.id+'/'+l.chat.length:'';if(k!==lastChat){if(l&&l.chat.length)ph='wa';lastChat=k;}draw(svc);};
+function go(id,el,redraw){view=id;root=el;mountSite=redraw||null;if(id!=='live')stop();cache.delete(el);
+ if(id==='live'){el.innerHTML=live();}draw();}
+function stop(){auto=false;clearInterval(autoT);}
+function play(){stop();auto=true;autoT=setInterval(()=>{if(MD.busy)return;const n=MD.nextStep();if(!n){stop();return draw();}n.f();},2600);const n=MD.nextStep();if(n&&!MD.busy)n.f();}
+function restart(pkg,sc){stop();bk=blank();MD.reset(pkg,sc);const s=MD.S.sc;ph=s==='ai'||s==='pain'?'wa':'site';lastChat='';draw();}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||!root||!root.contains(b))return;const a=b.dataset.a,v=b.dataset.v,id=+b.dataset.id,S=MD.S;
+ if(a==='bk-day'){bk.day=+v;bk.slot=0;}else if(a==='bk-slot'){bk.slot=+v;bk.err='';if(!bk.day)bk.day=MD.at(+v,0,10);}else if(a==='bk-send'){if(!MD.busy)sendBk();return;}else if(a==='bk-new')bk=blank();
+ else if(a==='ph')ph=v;else if(a==='sc')return restart((v==='ai'||v==='pain')?'pro':S.pkg==='start'&&(v==='move'||v==='cancel')?'standard':S.pkg,v);
+ else if(a==='pkg')return restart(v,(v!=='pro'&&(S.sc==='ai'||S.sc==='pain'))?'normal':v==='start'&&(S.sc==='move'||S.sc==='cancel')?'normal':S.sc);
+ else if(a==='reset')return restart();
+ else if(a==='next'){if(MD.busy)return;const n=MD.nextStep();if(n)n.f();return;}
+ else if(a==='auto'){auto?stop():play();}
+ else if(a==='tap'){if(!MD.busy)MD.A.tap(id,v,b.dataset.l);return;}
+ else if(a==='panel'){sec=MD.cur()&&MD.cur().human?'chats':'leads';chatId=S.cur;location.hash='admin';return;}
+ else if(a==='confirm')return MD.A.confirm(id);else if(a==='came')return MD.A.visit(id,true);else if(a==='miss')return MD.A.visit(id,false);
+ else if(a==='tech')tech=b.checked;else if(a==='qrm')qrm=v;else if(a==='sel')sel=v;else if(a==='tp')tp=v;else if(a==='sec')sec=v;else if(a==='sch')schD=+v;
+ else if(a==='chat'){sec='chats';chatId=id;}
+ else if(a==='rule'){S.rules[v]=!S.rules[v];return MD.save();}
+ else if(a==='pkgr'){S.pkg=v;S.rules=MD.pkgRules(v);return MD.save();}
+ else if(a==='sim'){const N=['Асель','Тимур','Алия','Нурлан','Камила'],i=S.next%5,d=DOCS[i];MD.A.book({name:N[i],phone:'+7 7•• ••• '+(10+i*7)+' '+(20+i*3),service:S.services[(i*3)%8][0],doctor:d,slot:MD.free(d,MD.at(S.t,1,11+i),1)[0],source:['Сайт','2ГИС','Instagram'][S.next%3]});return;}
+ draw();});
+document.addEventListener('input',e=>{const t=e.target;if(!root||!root.contains(t))return;const S=MD.S;
+ if(t.dataset.b){const k=t.dataset.b;bk[k]=k==='ok'?t.checked:t.value;if(k==='doctor'){bk.slot=0;draw();}else if(bk.err){bk.err='';draw();}}
+ else if(t.dataset.u){const k=t.dataset.u;if(k==='realP')realP=t.value;if(k==='realN')realN=t.value;if(k==='realK')realK=t.value;draw();}
+ else if(t.dataset.t){S.tpl[t.dataset.t]=t.value;flow=t.dataset.t;MD.save();}
+ else if(t.dataset.pr){S.services[+t.dataset.pr][2]=t.value;MD.save();}});
+document.addEventListener('toggle',e=>{const d=e.target.dataset&&e.target.dataset.d;if(d&&e.target.isConnected){if(e.target.open)flow=d;else if(flow===d)flow='';}},true);
+document.addEventListener('submit',e=>{const f=e.target.dataset.f;if(!f)return;e.preventDefault();if(MD.busy)return;const i=e.target.elements.t,x=i.value;if(!x.trim())return;i.value='';f==='write'?MD.A.write(x):MD.A.reply(+e.target.dataset.id,x);});
+document.addEventListener('keydown',e=>{if(view==='live'&&e.key==='ArrowRight'&&!/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)&&!MD.busy){const n=MD.nextStep();if(n){e.preventDefault();n.f();}}});
+window.addEventListener('resize',()=>{if(view==='integrations')wires();});
+if(document.fonts)document.fonts.ready.then(()=>{if(view==='integrations')wires();});
+return {go};
+})();
+</script>
+<script>
 {
-const VIEWS=['site', 'automation', 'pricing', 'admin'];
+const VIEWS=['site','live','integrations','automation','admin','pricing'];
 const FILES={'Main.dc.html':'site','Automation.dc.html':'automation','Pricing.dc.html':'pricing','Admin.dc.html':'admin'};
 class DCLogic{constructor(p){this.props=p||{};this.state={};}setState(u){const p=typeof u==='function'?u(this.state):u;this.state=Object.assign({},this.state,p);if(this._r)this._r();}forceUpdate(){if(this._r)this._r();}}
 const COMPS={site:(function(){
@@ -557,16 +938,7 @@ class Component extends DCLogic {
   renderVals() {
     return {
       accent: this.props.accent ?? '#2F4FA3',
-      services: [
-        { name: 'Консультация', desc: 'Осмотр и план лечения.', price: 'Бесплатно' },
-        { name: 'Неотложная помощь', desc: 'Острая боль, сколы и другие срочные случаи у взрослых.', price: 'Цена после осмотра' },
-        { name: 'Лечение и реставрация', desc: 'Лечение кариеса, восстановление формы зуба.', price: 'Цена после осмотра' },
-        { name: 'Имплантация', desc: 'Установка имплантов и восстановление утраченных зубов.', price: 'Цена после осмотра' },
-        { name: 'Брекеты', desc: 'Исправление прикуса у взрослых.', price: 'Цена после осмотра' },
-        { name: 'Протезирование', desc: 'Коронки и протезы, план и сроки после осмотра.', price: 'Цена после осмотра' },
-        { name: 'Удаление зубов', desc: 'В том числе зубов мудрости.', price: 'Цена после осмотра' },
-        { name: 'Профессиональная чистка', desc: 'Удаление налёта и зубного камня.', price: 'Цена после осмотра' }
-      ],
+      services: MD.S.services.map(x=>({name:x[0],desc:x[1],price:MD.price(x)})),
       faq: [
         { q: 'Сколько стоит первичная консультация?', a: 'Консультация бесплатная.' },
         { q: 'Больно ли ставить имплант?', a: 'Имплант обычно ставят под местной анестезией. Подробности врач расскажет на консультации.' },
@@ -706,112 +1078,6 @@ class Component extends DCLogic {
   }
 }
 
-return Component;})(),admin:(function(){
-class Component extends DCLogic {
-  constructor(props) {
-    super(props);
-    this.state = {
-      leads: [
-        { id: 1, time: '10:12', name: 'Айгерим С.', phone: '+7 7•• ••• 12 34', service: 'Имплантация', source: 'Сайт', status: 'new' },
-        { id: 2, time: '09:40', name: 'Ерлан Т.', phone: '+7 7•• ••• 56 78', service: 'Брекеты', source: 'Instagram', status: 'confirmed' },
-        { id: 3, time: '09:05', name: 'Мадина К.', phone: '+7 7•• ••• 90 11', service: 'Профгигиена', source: '2ГИС', status: 'confirmed' },
-        { id: 4, time: 'вчера', name: 'Данияр А.', phone: '+7 7•• ••• 22 33', service: 'Лечение кариеса', source: 'WhatsApp', status: 'visited' },
-        { id: 5, time: 'вчера', name: 'Сауле Б.', phone: '+7 7•• ••• 44 55', service: 'Протезирование', source: 'Сайт', status: 'noshow' }
-      ],
-      rules: [
-        { id: 'autoreply', name: 'Автоответ в WhatsApp', desc: 'Через 1 мин после заявки', on: true },
-        { id: 'notify', name: 'Уведомить администратора', desc: 'Сообщение в WhatsApp', on: true },
-        { id: 'remind24', name: 'Напоминание за 24 часа', desc: 'WhatsApp с кнопкой «Подтвердить»', on: true },
-        { id: 'remind2', name: 'Напоминание за 2 часа', desc: 'Снижает неявки', on: true },
-        { id: 'review', name: 'Просьба об отзыве', desc: 'Ссылка на 2ГИС после визита', on: true },
-        { id: 'recall', name: 'Профосмотр через 6 мес', desc: 'Возвращает пациента', on: false }
-      ],
-      log: [
-        { time: '10:13', text: 'WhatsApp-автоответ отправлен: Айгерим С.' },
-        { time: '10:12', text: 'Новая заявка с сайта: Айгерим С. — Имплантация' },
-        { time: '09:41', text: 'Напоминания за 24 ч и 2 ч запланированы: Ерлан Т.' },
-        { time: 'вчера', text: 'Просьба об отзыве в 2ГИС отправлена: Данияр А.' }
-      ],
-      nextId: 6
-    };
-  }
-  now() { return new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }); }
-  on(id) { return this.state.rules.some((r) => r.id === id && r.on); }
-  addLog(entries) { this.setState((s) => ({ log: entries.concat(s.log).slice(0, 9) })); }
-  simulate() {
-    const names = ['Асель Ж.', 'Тимур Н.', 'Алия Р.', 'Нурлан Б.', 'Жанна М.'];
-    const services = ['Имплантация', 'Виниры', 'Брекеты', 'Отбеливание', 'Лечение кариеса'];
-    const i = this.state.nextId % names.length;
-    const t = this.now();
-    const lead = { id: this.state.nextId, time: t, name: names[i], phone: '+7 7•• ••• ' + (10 + i * 7) + ' ' + (20 + i * 3), service: services[i], source: 'Сайт', status: 'new' };
-    const entries = [];
-    if (this.on('notify')) entries.push({ time: t, text: 'Администратор получил уведомление в WhatsApp: ' + lead.name });
-    if (this.on('autoreply')) entries.push({ time: t, text: 'WhatsApp-автоответ отправлен: ' + lead.name + ' — «Спасибо! Перезвоним в течение 15 минут»' });
-    entries.push({ time: t, text: 'Новая заявка с сайта: ' + lead.name + ' — ' + lead.service });
-    this.setState((s) => ({ leads: [lead].concat(s.leads).slice(0, 8), nextId: s.nextId + 1 }));
-    this.addLog(entries);
-  }
-  advance(id) {
-    const lead = this.state.leads.find((l) => l.id === id);
-    if (!lead) return;
-    const t = this.now();
-    const entries = [];
-    let next = lead.status;
-    if (lead.status === 'new') {
-      next = 'confirmed';
-      entries.push({ time: t, text: 'Пациент записан: ' + lead.name });
-      const r = [];
-      if (this.on('remind24')) r.push('за 24 ч');
-      if (this.on('remind2')) r.push('за 2 ч');
-      if (r.length) entries.unshift({ time: t, text: 'Напоминания ' + r.join(' и ') + ' запланированы: ' + lead.name });
-    } else if (lead.status === 'confirmed') {
-      next = 'visited';
-      entries.push({ time: t, text: 'Визит отмечен: ' + lead.name });
-      if (this.on('review')) entries.unshift({ time: t, text: 'Просьба об отзыве в 2ГИС отправлена: ' + lead.name });
-      if (this.on('recall')) entries.unshift({ time: t, text: 'Напоминание о профосмотре через 6 мес запланировано: ' + lead.name });
-    }
-    this.setState((s) => ({ leads: s.leads.map((l) => (l.id === id ? Object.assign({}, l, { status: next }) : l)) }));
-    if (entries.length) this.addLog(entries);
-  }
-  toggle(id) {
-    this.setState((s) => ({ rules: s.rules.map((r) => (r.id === id ? Object.assign({}, r, { on: !r.on }) : r)) }));
-  }
-  renderVals() {
-    const S = {
-      new: { label: 'Новая', bg: '#FDF0D5', color: '#7A4B00', action: 'Записать' },
-      confirmed: { label: 'Записан', bg: '#DCE8FB', color: '#1D4597', action: 'Пришёл' },
-      visited: { label: 'Пришёл', bg: '#D7F0E3', color: '#1B6440', action: '' },
-      noshow: { label: 'Неявка', bg: '#F6DCDC', color: '#8A2323', action: '' }
-    };
-    const leads = this.state.leads;
-    const count = (st) => leads.filter((l) => l.status === st).length;
-    return {
-      simulate: () => this.simulate(),
-      kpis: [
-        { label: 'Заявок в списке', value: String(leads.length) },
-        { label: 'Ждут звонка', value: String(count('new')) },
-        { label: 'Записаны', value: String(count('confirmed')) },
-        { label: 'С сайта', value: String(leads.filter((l) => l.source === 'Сайт').length) }
-      ],
-      rows: leads.map((l) => {
-        const st = S[l.status];
-        return Object.assign({}, l, {
-          statusLabel: st.label, pillBg: st.bg, pillColor: st.color,
-          actionLabel: st.action, hasAction: !!st.action,
-          advance: () => this.advance(l.id)
-        });
-      }),
-      rules: this.state.rules.map((r) => Object.assign({}, r, {
-        pressed: r.on ? 'true' : 'false',
-        justify: r.on ? 'flex-end' : 'flex-start',
-        trackBg: r.on ? '#2F4FA3' : '#B8C4C1',
-        toggle: () => this.toggle(r.id)
-      })),
-      log: this.state.log
-    };
-  }
-}
-
 return Component;})()};
 const HOLE=/\{\{\s*([^}]+?)\s*\}\}/g;
 const look=(p,sc)=>{p=p.trim();if(p==='true')return true;if(p==='false')return false;if(/^-?\d+(\.\d+)?$/.test(p))return Number(p);const k=p.split('.');let v=sc[k[0]];for(let i=1;i<k.length&&v!=null;i++)v=v[k[i]];return v;};
@@ -845,12 +1111,13 @@ const app=document.getElementById('app');
 const inst={};
 function show(id){
  if(!VIEWS.includes(id))id='site';
+ document.querySelectorAll('#nav button').forEach(b=>{if(b.dataset.view===id){b.setAttribute('aria-current','page');const n=b.parentNode;n.scrollLeft=b.offsetLeft-n.offsetLeft-(n.clientWidth-b.offsetWidth)/2;}else b.removeAttribute('aria-current');});
+ if(!COMPS[id]){Object.values(inst).forEach(o=>o._r=null);app.className='view-'+id;const el=document.createElement('div');app.replaceChildren(el);UI.go(id,el);return;}
  let c=inst[id];if(!c){c=new COMPS[id]({});inst[id]=c;}
  Object.values(inst).forEach(o=>o._r=null);
  const tpl=document.getElementById('tpl-'+id).content;
  const draw=()=>{const vals=c.renderVals();const f=document.createDocumentFragment();tpl.childNodes.forEach(n=>render(n,vals).forEach(x=>f.appendChild(x)));app.className='view-'+id;app.replaceChildren(f);};
- c._r=draw;draw();
- document.querySelectorAll('#nav button').forEach(b=>{if(b.dataset.view===id)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
+ c._r=()=>{draw();if(id==='site')UI.go(id,app,c._r);};c._r();if(id!=='site')UI.go(id,app);
 }
 document.querySelectorAll('#nav button').forEach(b=>b.addEventListener('click',()=>{if(location.hash==='#'+b.dataset.view){show(b.dataset.view);}else location.hash=b.dataset.view;window.scrollTo(0,0);}));
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(VIEWS.includes(h)){show(h);window.scrollTo(0,0);}});
