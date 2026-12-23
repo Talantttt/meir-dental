@@ -488,14 +488,14 @@ th,td{text-align:left;padding:12px 14px;border-bottom:1px solid #E6ECEA;vertical
 </tbody>
 </table>
 </div>
-<p style="margin: 12px 0 0; font-size: 13px; color: #55656A">Сообщения WhatsApp рассчитаны на ~400 заявок и ~400 визитов в месяц: уведомление администратору о каждой заявке, в «Стандарт» и «Про» ещё 3 сообщения пациенту на визит (тариф Meta для Казахстана). При росте потока эта строка растёт пропорционально.</p>
+<p style="margin: 12px 0 0; font-size: 13px; color: #55656A">Сообщения WhatsApp рассчитаны на ~400 заявок и ~400 визитов в месяц: уведомление администратору о каждой заявке и 3 сообщения пациенту на визит (тариф Meta для Казахстана). При росте потока эта строка растёт пропорционально.</p>
 <div style="margin-top: 28px; background: #FFFFFF; border: 1px solid #E2E8E6; border-radius: 18px; padding: 24px">
 <h3 style="margin: 0 0 6px; font-size: 22px; font-weight: 800">Почему подписка в старших пакетах дороже</h3>
-<p style="margin: 0 0 18px; font-size: 15px; color: #55656A; line-height: 1.5">Сервер и домен стоят одинаково во всех пакетах. Разница — в том, сколько система делает каждый месяц и сколько работы требует поддержка.</p>
+<p style="margin: 0 0 18px; font-size: 15px; color: #55656A; line-height: 1.5">Сервер, домен и сообщения WhatsApp стоят одинаково во всех пакетах. Разница — в том, сколько система делает каждый месяц и сколько работы требует поддержка.</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
-<div style="background: #F3F6F5; border-radius: 14px; padding: 18px"><div style="font-size: 17px; font-weight: 800">Старт · 25 000 ₸</div><div style="font-size: 14px; line-height: 1.55; color: #44545A; margin-top: 8px">Сервер, домен, уведомления администратору о заявках. Поддержка одной страницы: правки цен и текстов.</div></div>
-<div style="background: #F3F6F5; border-radius: 14px; padding: 18px"><div style="font-size: 17px; font-weight: 800">Стандарт · 60 000 ₸</div><div style="font-size: 14px; line-height: 1.55; color: #44545A; margin-top: 8px">+ сообщения пациентам: напоминания за 24 и 2 ч, просьбы об отзыве (это платит Meta). + поддержка многостраничного сайта, админ-панели и правил автоматизации.</div></div>
-<div style="background: #F3F6F5; border-radius: 14px; padding: 18px"><div style="font-size: 17px; font-weight: 800">Про · 100 000 ₸</div><div style="font-size: 14px; line-height: 1.55; color: #44545A; margin-top: 8px">+ ИИ-администратор (оплата API за каждый диалог). + связка с МИС, аналитика рекламы и приоритетная поддержка — больше всего работы.</div></div>
+<div style="background: #F3F6F5; border-radius: 14px; padding: 18px"><div style="font-size: 17px; font-weight: 800">Сайт + запись · 60 000 ₸</div><div style="font-size: 14px; line-height: 1.55; color: #44545A; margin-top: 8px">Сервер, домен, сообщения администратору и пациентам: подтверждение, напоминания за 24 и 2 ч, просьбы об отзыве. Поддержка сайта, админ-панели и правил автоматизации.</div></div>
+<div style="background: #F3F6F5; border-radius: 14px; padding: 18px"><div style="font-size: 17px; font-weight: 800">Сайт + кабинеты · 80 000 ₸</div><div style="font-size: 14px; line-height: 1.55; color: #44545A; margin-top: 8px">+ поддержка кабинетов: логины и доступы сотрудников, схема зарплаты, отчёты, журнал действий и приглашения пациентам, которые давно не были.</div></div>
+<div style="background: #F3F6F5; border-radius: 14px; padding: 18px"><div style="font-size: 17px; font-weight: 800">Сайт + кабинеты + ИИ · 100 000 ₸</div><div style="font-size: 14px; line-height: 1.55; color: #44545A; margin-top: 8px">+ ИИ-администратор (оплата API за каждый диалог). + настройка его ответов, аналитика рекламы и приоритетная поддержка — больше всего работы.</div></div>
 </div>
 </div>
 </section>
@@ -585,21 +585,21 @@ var qrcode=function(){var t=function(t,r){var e=t,n=c[r],o=null,i=0,a=null,u=[],
 
 /* ===== Общая «живая» база демо: сайт, телефоны и админка читают одно состояние ===== */
 const MD=(()=>{
-const KEY='meir-demo-2',H=36e5,M=6e4,D=864e5;
+const KEY='meir-demo-3',H=36e5,M=6e4,D=864e5;
 const PHONE='+7 776 386 36 36',GIS='https://2gis.kz/almaty/firm/70000001115413901';
 const DOCS=['Мейіржан Аманович','Адиль Муратович','Расул Азизович','Ержан Ахметұлы','Ермахан Серікұлы','Маржан'];
-const PK={start:'Старт',standard:'Стандарт',pro:'Про'};
+const PK={site:'Сайт + запись',cab:'Сайт + кабинеты',full:'Сайт + кабинеты + ИИ'};
 const RULES=[
- ['notify','Уведомить администратора','Сразу после заявки, в WhatsApp','start'],
- ['autoreply','Автоответ пациенту','Через минуту после заявки','standard'],
- ['confirm','Подтверждение записи','Когда администратор поставил время','standard'],
- ['r24','Напоминание за 24 часа','С кнопками «Приду», «Перенести», «Отменить»','standard'],
- ['r2','Напоминание за 2 часа','Короткое, с адресом','standard'],
- ['review','Просьба об отзыве','Через 3 часа после визита, ссылка на 2ГИС','standard'],
- ['summary','Вечерняя сводка','Каждый день в 20:30','standard'],
- ['recall','Профосмотр через 6 месяцев','Приглашение вернуться','pro'],
- ['ai','ИИ-администратор','Отвечает на вопросы в WhatsApp 24/7','pro']];
-const LV={start:0,standard:1,pro:2};
+ ['notify','Уведомить администратора','Сразу после заявки, в WhatsApp','site'],
+ ['autoreply','Автоответ пациенту','Через минуту после заявки','site'],
+ ['confirm','Подтверждение записи','Когда администратор поставил время','site'],
+ ['r24','Напоминание за 24 часа','С кнопками «Приду», «Перенести», «Отменить»','site'],
+ ['r2','Напоминание за 2 часа','Короткое, с адресом','site'],
+ ['review','Просьба об отзыве','Через 3 часа после визита, ссылка на 2ГИС','site'],
+ ['summary','Вечерняя сводка','Каждый день в 20:30','site'],
+ ['recall','Профосмотр через 6 месяцев','Приглашение вернуться','cab'],
+ ['ai','ИИ-администратор','Отвечает на вопросы в WhatsApp 24/7','full']];
+const LV={site:0,cab:1,full:2};
 const TPL={
  autoreply:'Здравствуйте, {имя}! Это Meir Dental. Мы получили вашу заявку на {дата}, {время}. {когда}',
  confirm:'{имя}, вы записаны.\n\n{дата}, {время}\nВрач: {врач}\nАдрес: Толе би, 221\n\n{напоминание}',
@@ -622,7 +622,7 @@ const price=s=>s[2]||'Цена после осмотра';
 const isOn=id=>!!S.rules[id];
 const pkgRules=p=>Object.fromEntries(RULES.map(r=>[r[0],LV[r[3]]<=LV[p]]));
 
-function fresh(pkg='standard',sc='normal'){
+function fresh(pkg='full',sc='normal'){
  const n=Date.now(),t=sc==='night'?at(n,0,23,40):at(n,0,10,15);
  const L=(id,name,ph,service,source,status,slot,doc,made)=>({id,name,phone:'+7 7•• ••• '+ph,service,source,status,slot,doctor:DOCS[doc],made,chat:[],seed:true});
  return {t,pkg,sc,rules:pkgRules(pkg),tpl:{},services:SERV.map(s=>s.slice()),next:1042,cur:null,jobs:[],admin:[],log:[],say:'',aiStep:0,
@@ -660,7 +660,7 @@ function planSummary(){let t=at(S.t,0,20,30);if(t<=S.t)t=at(S.t,1,20,30);if(!S.j
 const A={
  book(d){const l={id:S.next++,name:d.name.trim(),phone:d.phone.trim(),service:d.service,doctor:d.doctor,slot:d.slot,source:d.source||'Сайт',status:'new',made:S.t,chat:[]};
   const s=[()=>{S.leads.unshift(l);S.cur=l.id;S.say='Заявка с сайта сохранена в базе. Даже если никто не смотрит в телефон, она не потеряется.';ev('site','srv','Новая заявка №'+l.id,'POST /api/requests\n'+JSON.stringify({id:l.id,source:l.source,slot:new Date(l.slot).toISOString(),consent:true},null,1));if(isOn('summary'))planSummary();}];
-  if(S.pkg!=='start')s.push(()=>ev('srv','pan','Заявка появилась в админ-панели'));
+  s.push(()=>ev('srv','pan','Заявка появилась в админ-панели'));
   s.push(...intake(l));run(s);},
  confirm(id){const l=lead(id);if(!l||!['new'].includes(l.status))return;
   run([()=>{if(!open(S.t))S.t=at(S.t,new Date(S.t).getHours()<10?0:1,10,5);else S.t+=4*M;l.status='confirmed';if(l.slot<S.t+H)l.slot=free(l.doctor,S.t,1)[0];S.say='Администратор нажал одну кнопку. Время в расписании занято, пациент получает подтверждение.';ev('pan','srv','Администратор записал пациента: '+first(l.name));plan(l);},
@@ -692,7 +692,7 @@ const A={
   else s.push(()=>{l.chat.push({f:'p',x:text,t:S.t+=M});ev('pwa','srv','Сообщение от пациента','webhook → messages\n'+JSON.stringify({type:'text',text:{body:text}},null,1));});
   if(l.wait&&!/[?]/.test(text)){const k=/перен|друг(ое|ой) (врем|ден)/i.test(text)?'move':/отмен|не (смогу|приду|получ)/i.test(text)?'cancel':/^(да|приду|буду|ок|хорошо|иә|келемін)/i.test(text)?'yes':null;
    if(k){const m=[...l.chat].reverse().find(x=>x.b&&!x.done);if(m)m.done=true;A.tap(l.id,k,'',text);return;}}
-  const hand=(reply,why)=>[()=>{l.human=true;if(reply){say(l,reply,{ai:1});ev('srv','pwa','Ответ пациенту');}},()=>{adm(why+'\n'+l.name+': «'+text+'»',{b:S.pkg==='start'?null:[['panel','Ответить в панели']],tn:'admin_need_reply',ev:'Администратору: нужен ответ человека'});S.say=isOn('ai')?'ИИ не ставит диагноз и не спорит: сложный вопрос он передал человеку.':'ИИ выключен, поэтому вопрос сразу ушёл администратору.';}];
+  const hand=(reply,why)=>[()=>{l.human=true;if(reply){say(l,reply,{ai:1});ev('srv','pwa','Ответ пациенту');}},()=>{adm(why+'\n'+l.name+': «'+text+'»',{b:[['panel','Ответить в панели']],tn:'admin_need_reply',ev:'Администратору: нужен ответ человека'});S.say=isOn('ai')?'ИИ не ставит диагноз и не спорит: сложный вопрос он передал человеку.':'ИИ выключен, поэтому вопрос сразу ушёл администратору.';}];
   if(l.human){s.push(()=>ev('srv','pan','Сообщение в переписке с администратором'));return run(s);}
   if(!isOn('ai')){s.push(...hand(null,'Вопрос от пациента'));return run(s);}
   const r=brain(text);s.push(()=>{typing=true;ev('srv','ai','Вопрос передан ИИ','запрос к ИИ\n'+JSON.stringify({правила:'прайс, адрес, график; без диагнозов',вопрос:text},null,1));});
@@ -704,7 +704,7 @@ const A={
 };
 function intake(l){const s=[];
  if(isOn('autoreply'))s.push(()=>{S.t+=M;tplTo(l,'autoreply');S.say=open(S.t)?'Пациент получил ответ через минуту и не ушёл искать другую клинику.':'Клиника закрыта, но пациент уже получил ответ. Утром администратор увидит готовую заявку.';});
- if(isOn('notify'))s.push(()=>adm('Новая заявка №'+l.id+'\n'+l.name+', '+l.phone+'\nЖелаемое время: '+when(l)+'\nОткуда: '+l.source,{b:S.pkg==='start'?null:[['panel','Открыть в панели']],ev:'Администратору: новая заявка'}));
+ if(isOn('notify'))s.push(()=>adm('Новая заявка №'+l.id+'\n'+l.name+', '+l.phone+'\nЖелаемое время: '+when(l)+'\nОткуда: '+l.source,{b:[['panel','Открыть в панели']],ev:'Администратору: новая заявка'}));
  return s;}
 /* заготовленные ответы вместо настоящего ИИ */
 function brain(x){const s=x.toLowerCase();
@@ -735,11 +735,11 @@ const AI=[['Здравствуйте! Сколько стоит поставит
 function jobs(){return S.jobs.filter(j=>j.k==='summary'?isOn('summary'):isOn(j.k)).sort((a,b)=>a.t-b.t);}
 function nextStep(){const l=cur();
  if(S.sc==='pain'&&!l)return {t:'Пациент пишет про боль',f:()=>A.write('Очень сильно болит зуб, что делать?')};
- if(l&&l.human)return S.pkg==='start'?null:{t:'Администратор отвечает',f:()=>A.reply(l.id,S.sc==='pain'?'Здравствуйте! Можем принять вас сегодня. Через сколько сможете подъехать на Толе би, 221?':'Здравствуйте! Это администратор Meir Dental. Сейчас всё подскажу.')};
+ if(l&&l.human)return {t:'Администратор отвечает',f:()=>A.reply(l.id,S.sc==='pain'?'Здравствуйте! Можем принять вас сегодня. Через сколько сможете подъехать на Толе би, 221?':'Здравствуйте! Это администратор Meir Dental. Сейчас всё подскажу.')};
  if(l&&l.pick){const b=l.pick[0];return {t:'Пациент выбирает время',f:()=>A.tap(l.id,'slot:'+b,wd(b)+', '+dm(b)+', '+hm(b))};}
  if(S.sc==='ai'&&(!l||l.status==='chat')&&S.aiStep<AI.length){const a=AI[S.aiStep];return {t:a[1],f:()=>{S.aiStep++;A.write(a[0]);}};}
  if(!l)return {t:'Пациент оставляет заявку',f:()=>A.book(sample())};
- if(S.pkg==='start'||l.status==='chat')return null;
+ if(l.status==='chat')return null;
  if(l.status==='new')return {t:'Администратор записывает пациента',f:()=>A.confirm(l.id)};
  if(l.wait){const k=S.sc==='move'&&!l.moved?['move','Перенести']:S.sc==='cancel'?['cancel','Отменить']:['yes','Приду'];return {t:'Пациент нажимает «'+k[1]+'»',f:()=>A.tap(l.id,k[0],k[1])};}
  const j=jobs()[0],vt=['confirmed','agreed'].includes(l.status)?l.slot+45*M:Infinity;
@@ -803,7 +803,6 @@ MD.onPulse=(a,b)=>{if(view!=='live')return;const s=$('.dg svg');if(!s)return;s.q
  const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('r',6);c.setAttribute('fill','#E8A33D');s.querySelector('.dots').append(c);
  c.animate(path.map(n=>({transform:`translate(${NODES[n][0]}px,${NODES[n][1]}px)`})),{duration:700,easing:'ease-in-out'}).onfinish=()=>c.remove();};
 function panel(){const S=MD.S,l=MD.cur();
- if(S.pkg==='start')return `<h3>Пакет «Старт»</h3><p>Админ-панели в этом пакете нет: заявка приходит администратору в WhatsApp, дальше он ведёт пациента сам. Переключите на «Стандарт», чтобы увидеть разницу.</p>`;
  if(!l)return `<h3>Админ-панель</h3><p>Здесь появится карточка пациента. Заполните форму в телефоне слева или нажмите «Дальше».</p>`;
  const b=MD.busy?' disabled':'';
  return `<div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><h3 style="margin:0">№${l.id} · ${esc(l.name)}</h3>${pill(l.status)}</div>
@@ -823,7 +822,7 @@ function real(){const n=realP.replace(/\D/g,'').replace(/^8(?=\d{10}$)/,'7'),ok=
  <div class="card"><h2>Открыть на телефоне клиента</h2><p>Клиент наводит камеру и сам проходит путь пациента.</p><div style="margin-top:12px">${seg('qrm',qrm,[['live','Демонстрация'],['site','Сайт клиники']])}</div>
  <div class="qr">${url?qr(url):''}<div><p>${url?'На телефоне откроется отдельная копия демо: заявки оттуда не появятся на этом экране.':'QR-код появится, когда страница открыта по адресу в интернете.'}</p></div></div>
  <h3 style="margin-top:22px">Показать на двух экранах</h3><p>Откройте админ-панель во втором окне этого браузера. Заявка с сайта появится в ней сразу, без обновления страницы.</p><a class="btn" style="margin-top:12px" target="_blank" href="#admin">Админ-панель в новом окне</a></div>`;}
-function director(){const S=MD.S,n=MD.nextStep();const end=S.pkg==='start'?'«Старт» заканчивается здесь: дальше всё вручную. Переключите пакет, чтобы сравнить.':'Сценарий пройден. Выберите другой или начните заново.';
+function director(){const S=MD.S,n=MD.nextStep();const end='Сценарий пройден. Выберите другой или начните заново.';
  return `<div class="clk"><b>${hm(S.t)}</b><span>${wd(S.t)}, ${dm(S.t)} · время в демо</span></div><div class="say" aria-live="polite">${esc(S.say||(S.sc==='night'?'Поздний вечер, клиника закрыта. Пациент открыл сайт.':'Заполните форму в телефоне слева или нажимайте «Дальше», и демо пройдёт путь пациента само.'))}${!n&&!MD.busy?' '+end:''}</div>
  <div class="do">${n||MD.busy?`<button type="button" class="btn p" data-k="nx" data-a="next"${MD.busy?' aria-disabled="true"':''}>${MD.busy?'Выполняется…':'Дальше: '+n.t[0].toLowerCase()+n.t.slice(1)}</button>`:`<button type="button" class="btn p" data-a="reset">Начать заново</button>`}<button type="button" class="btn g" data-a="auto" data-k="au" aria-pressed="${auto}">${auto?'Пауза':'Автопоказ'}</button></div>`;}
 function drawLive(){const S=MD.S;
@@ -831,7 +830,7 @@ function drawLive(){const S=MD.S;
  put($('#lv-d'),director());
  put($('#lv-ph'),`<span>Телефон пациента</span>${seg('ph',ph,[['site','Сайт'],['wa','WhatsApp']])}`);
  scr('#lv-p',phone());scr('#lv-a',admPhone());put($('#lv-n'),panel());put($('#lv-l'),logs());put($('#lv-r'),real());
- const off={ai:!S.rules.ai,pan:S.pkg==='start',sch:S.pkg==='start'};['ai','pan','sch'].forEach(k=>root.querySelectorAll(`.dg [data-n=${k}],.dg [data-e=${k}]`).forEach(e=>e.classList.toggle('off',off[k])));}
+ const off={ai:!S.rules.ai};['ai'].forEach(k=>root.querySelectorAll(`.dg [data-n=${k}],.dg [data-e=${k}]`).forEach(e=>e.classList.toggle('off',off[k])));}
 /* прокрутка чата вниз и сохранение набранного текста */
 function scr(s,h){const el=$(s);if(!el)return;const inp=el.querySelector('input[name=t]'),v=inp?inp.value:'',o=el.querySelector('[data-sc]'),k=o&&o.dataset.sc,y=o?o.scrollTop:0,cnt=el.querySelectorAll('.b').length;
  if(!put(el,h))return;const i2=el.querySelector('input[name=t]');if(i2&&v)i2.value=v;const n=el.querySelector('[data-sc]');if(!n)return;const B=n.querySelectorAll('.b');
@@ -846,15 +845,15 @@ function live(){return `<div class="md lv"><h1 class="sr">Живая демон�
 
 /* ---------- интеграции ---------- */
 const IN={
- site:['Сайт и форма записи','Заявки 24/7','start','l','Пациент выбирает услугу, врача и желаемое время. Заявка попадает в базу, а не в личный чат.',['Имя, телефон, услуга, желаемое время','Согласие на обработку данных','Откуда пришёл пациент'],['Прайс, фото врачей и клиники','Номер и дата лицензии'],'POST /api/requests\n{\n "source": "Сайт",\n "slot": "2026-12-17T12:00",\n "consent": true\n}'],
- gis:['2ГИС','Переходы и отзывы','standard','l','В карточку клиники ставим ссылку на сайт с меткой. После визита система просит оставить отзыв в этой же карточке.',['Метка «2ГИС» у каждой заявки с этой ссылки','Обратно: ссылка на форму отзыва'],['Доступ к карточке клиники в 2ГИС'],'https://сайт-клиники.kz/?utm_source=2gis'],
- ig:['Instagram','Ссылка в профиле и сторис','standard','l','Пациент переходит из профиля на запись, и в заявке видно, что он из Instagram. Переписку в директе этот способ не забирает.',['Метка «Instagram» у заявки'],['Доступ к профилю @meir.dental'],'https://сайт-клиники.kz/?utm_source=instagram'],
- ads:['Google Реклама','Сколько стоит заявка','pro','l','Сайт передаёт в рекламу факт заявки. Видно, какое объявление приводит пациентов, а какое тратит бюджет.',['Номер клика и факт заявки','Без имени, телефона и диагноза'],['Рекламный аккаунт клиники','Бюджет клиника платит Google сама'],'event: generate_lead\ncampaign: implant_almaty'],
- wa:['WhatsApp Business API','Сообщения и кнопки','start','r','Официальное подключение номера клиники через Meta. В «Старт» сообщения получает администратор, в «Стандарт» и «Про» ещё и пациент.',['Уходят: подтверждение, напоминания, просьба об отзыве','Приходят: нажатия кнопок и ответы пациента','Статус: доставлено, прочитано'],['Отдельный номер для WhatsApp','Данные компании для проверки в Meta'],'POST /messages\n{\n "type": "template",\n "template": {\n  "name": "reminder_24h",\n  "language": {"code": "ru"}\n }\n}'],
- pan:['Админ-панель и база','Сервер в Казахстане','standard','r','Все заявки, переписка и статусы в одном окне. База принадлежит клинике, каждый день делается копия.',['Заявки из всех источников','Цены из панели сразу меняются на сайте','Журнал: что и когда отправлено'],['Один ответственный администратор','Час на обучение'],'GET /api/requests?status=new'],
- mis:['Расписание или МИС','Без двойного ввода','pro','r','Если клиника уже ведёт запись в программе (например, MacDent или Dentist Plus), система берёт оттуда свободное время и возвращает новые записи.',['Из МИС: свободное время врачей','В МИС: новая запись, перенос, отмена'],['Название программы и доступ к ней','Проверяем до договора: открыт ли у этой программы обмен данными'],'GET  /schedule?doctor=1&date=2026-12-17\nPOST /appointments'],
- ai:['ИИ-администратор','Ответы в WhatsApp 24/7','pro','r','Отвечает о ценах, адресе, графике и предлагает время, на русском и казахском. Диагнозов не ставит: жалобы и сложные вопросы передаёт человеку.',['Получает: вопрос и правила клиники','Возвращает: ответ или «позвать человека»'],['Частые вопросы и готовые ответы','Список тем, где нужен только человек'],'вопрос → прайс и правила клиники → ответ\n           ↳ боль, жалоба → администратор']};
-const lvl=p=>`<span class="pill" style="background:${{start:'#E6ECEA',standard:'#DCE8FB',pro:'#E9E4F6'}[p]};color:${{start:'#3B474C',standard:'#1D4597',pro:'#4A3487'}[p]}">${p==='pro'?'Только «Про»':'С пакета «'+PK[p]+'»'}</span>`;
+ site:['Сайт и форма записи','Заявки 24/7','site','l','Пациент выбирает услугу, врача и желаемое время. Заявка попадает в базу, а не в личный чат.',['Имя, телефон, услуга, желаемое время','Согласие на обработку данных','Откуда пришёл пациент'],['Прайс, фото врачей и клиники','Номер и дата лицензии'],'POST /api/requests\n{\n "source": "Сайт",\n "slot": "2026-12-17T12:00",\n "consent": true\n}'],
+ gis:['2ГИС','Переходы и отзывы','site','l','В карточку клиники ставим ссылку на сайт с меткой. После визита система просит оставить отзыв в этой же карточке.',['Метка «2ГИС» у каждой заявки с этой ссылки','Обратно: ссылка на форму отзыва'],['Доступ к карточке клиники в 2ГИС'],'https://сайт-клиники.kz/?utm_source=2gis'],
+ ig:['Instagram','Ссылка в профиле и сторис','site','l','Пациент переходит из профиля на запись, и в заявке видно, что он из Instagram. Переписку в директе этот способ не забирает.',['Метка «Instagram» у заявки'],['Доступ к профилю @meir.dental'],'https://сайт-клиники.kz/?utm_source=instagram'],
+ ads:['Google Реклама','Сколько стоит заявка','full','l','Сайт передаёт в рекламу факт заявки. Видно, какое объявление приводит пациентов, а какое тратит бюджет.',['Номер клика и факт заявки','Без имени, телефона и диагноза'],['Рекламный аккаунт клиники','Бюджет клиника платит Google сама'],'event: generate_lead\ncampaign: implant_almaty'],
+ wa:['WhatsApp Business API','Сообщения и кнопки','site','r','Официальное подключение номера клиники через Meta. Сообщения получают и администратор, и пациент.',['Уходят: подтверждение, напоминания, просьба об отзыве','Приходят: нажатия кнопок и ответы пациента','Статус: доставлено, прочитано'],['Отдельный номер для WhatsApp','Данные компании для проверки в Meta'],'POST /messages\n{\n "type": "template",\n "template": {\n  "name": "reminder_24h",\n  "language": {"code": "ru"}\n }\n}'],
+ pan:['Админ-панель и база','Сервер в Казахстане','site','r','Все заявки, переписка и статусы в одном окне. База принадлежит клинике, каждый день делается копия.',['Заявки из всех источников','Цены из панели сразу меняются на сайте','Журнал: что и когда отправлено'],['Один ответственный администратор','Час на обучение'],'GET /api/requests?status=new'],
+ mis:['Расписание или МИС','Без двойного ввода','ask','r','Если клиника уже ведёт запись в программе (например, MacDent или Dentist Plus), система берёт оттуда свободное время и возвращает новые записи.',['Из МИС: свободное время врачей','В МИС: новая запись, перенос, отмена'],['Название программы и доступ к ней','Проверяем до договора: открыт ли у этой программы обмен данными'],'GET  /schedule?doctor=1&date=2026-12-17\nPOST /appointments'],
+ ai:['ИИ-администратор','Ответы в WhatsApp 24/7','full','r','Отвечает о ценах, адресе, графике и предлагает время, на казахском, русском и английском. Диагнозов не ставит: жалобы и сложные вопросы передаёт человеку.',['Получает: вопрос и правила клиники','Возвращает: ответ или «позвать человека»'],['Частые вопросы и готовые ответы','Список тем, где нужен только человек'],'вопрос → прайс и правила клиники → ответ\n           ↳ боль, жалоба → администратор']};
+const lvl=p=>`<span class="pill" style="background:${{site:'#E6ECEA',cab:'#DCE8FB',full:'#E9E4F6',ask:'#FDF0D5'}[p]};color:${{site:'#3B474C',cab:'#1D4597',full:'#4A3487',ask:'#7A4B00'}[p]}">${{site:'Во всех пакетах',cab:'С пакета «Сайт + кабинеты»',full:'Только в пакете с ИИ',ask:'Проверяем до договора'}[p]}</span>`;
 const CAT={autoreply:['Через минуту после заявки','служебное'],confirm:['Администратор поставил время','служебное'],r24:['За сутки до визита','служебное'],r2:['За 2 часа до визита','служебное'],review:['Через 3 часа после визита','категорию решает Meta'],recall:['Через полгода','рекламное, дороже']};
 function integ(){const side=s=>Object.entries(IN).filter(x=>x[1][3]===s).map(([k,x])=>`<button type="button" class="node" data-n="${k}" data-a="sel" data-v="${k}" data-k="n-${k}" aria-pressed="${k===sel}"><b>${x[0]}</b>${x[1]}</button>`).join('');
  const x=IN[sel],t=tp;const l={name:'Айгерим',doctor:DOCS[0],slot:MD.at(Date.now(),1,12)};
@@ -876,7 +875,7 @@ function admin(){const S=MD.S,L=S.leads,n=f=>L.filter(f).length;let h='';
  if(sec==='leads')h=hd('Заявки','Все обращения в одном списке. Время в демо: '+dm(S.t)+', '+hm(S.t),`<button type="button" class="btn p" data-a="sim"${MD.busy?' disabled':''}>Прислать тестовую заявку</button>`)+`<div class="kp">${[['Всего заявок',L.length],['Ждут ответа',n(l=>l.status==='new'||l.human)],['Записаны',n(l=>['confirmed','agreed'].includes(l.status))],['Пришли',n(l=>l.status==='visited')]].map(k=>`<div class="card"><span class="mut">${k[0]}</span><b>${k[1]}</b></div>`).join('')}</div>
  <div class="card tb"><table><thead><tr><th>Создана</th><th>Пациент</th><th>Услуга</th><th>Время приёма</th><th>Откуда</th><th>Статус</th><th>Действие</th></tr></thead><tbody>${L.map(l=>`<tr><td>${dm(l.made)}, ${hm(l.made)}</td><td><b>${esc(l.name)}</b><br><span class="mut">${esc(l.phone)}</span></td><td>${esc(l.service)}</td><td>${l.slot?MD.when(l):'не выбрано'}</td><td>${esc(l.source)}</td><td>${pill(l.status)}</td><td>${acts(l)}</td></tr>`).join('')}</tbody></table></div>`;
  if(sec==='chats'){const C=L.filter(l=>l.chat.length),l=C.find(x=>x.id===chatId)||C[0];h=hd('Переписка','Сообщения WhatsApp по каждому пациенту')+(l?`<div class="ch"><div class="ls">${C.map(x=>`<button type="button" class="tp" data-a="chat" data-id="${x.id}" aria-pressed="${x===l}"><div>${esc(x.name)}<span>${esc(x.chat[x.chat.length-1].x.slice(0,32))}…</span></div>${x.human?'<span class="pill" style="background:#FDF0D5;color:#7A4B00">ждёт</span>':''}</button>`).join('')}</div><div class="bx">${head(esc(l.name[0]),l.name,esc(l.phone))}<div class="wa-b" data-sc="adm">${msgs(l.chat,'b',l,false)}</div><form class="wa-i" data-f="reply" data-id="${l.id}"><input name="t" data-k="ar" autocomplete="off" aria-label="Ответ пациенту" placeholder="Ответ пациенту"><button aria-label="Отправить">➤</button></form></div></div>`:'<div class="card"><p>Переписок пока нет. Пришлите тестовую заявку в разделе «Заявки».</p></div>');}
- if(sec==='sched'){const day=MD.at(S.t,schD,0);h=hd('Расписание врачей','Синее: записи из этой системы. Зелёное: пациент подтвердил визит.',seg('sch',String(schD),[0,1,2,3,4].map(d=>[String(d),wd(MD.at(S.t,d,9))+', '+dm(MD.at(S.t,d,9))])))+`<div class="card tb"><table class="sch"><thead><tr><th>Врач</th>${Array.from({length:10},(_,i)=>`<th>${i+10}:00</th>`).join('')}</tr></thead><tbody>${DOCS.map(d=>`<tr><td>${d}</td>${Array.from({length:10},(_,i)=>{const x=MD.slot(d,day+(i+10)*H);return `<td><span class="x ${!x?'fr':x.l?(['agreed','visited'].includes(x.l.status)?'y':'m'):''}">${!x?'свободно':x.l?esc(MD.first(x.l.name)):'занято'}</span></td>`;}).join('')}</tr>`).join('')}</tbody></table></div><p class="mut" style="margin-top:10px">Занятые часы показаны для примера.${S.pkg==='pro'?'':' Обмен с программой клиники (МИС) входит в пакет «Про».'}</p>`;}
+ if(sec==='sched'){const day=MD.at(S.t,schD,0);h=hd('Расписание врачей','Синее: записи из этой системы. Зелёное: пациент подтвердил визит.',seg('sch',String(schD),[0,1,2,3,4].map(d=>[String(d),wd(MD.at(S.t,d,9))+', '+dm(MD.at(S.t,d,9))])))+`<div class="card tb"><table class="sch"><thead><tr><th>Врач</th>${Array.from({length:10},(_,i)=>`<th>${i+10}:00</th>`).join('')}</tr></thead><tbody>${DOCS.map(d=>`<tr><td>${d}</td>${Array.from({length:10},(_,i)=>{const x=MD.slot(d,day+(i+10)*H);return `<td><span class="x ${!x?'fr':x.l?(['agreed','visited'].includes(x.l.status)?'y':'m'):''}">${!x?'свободно':x.l?esc(MD.first(x.l.name)):'занято'}</span></td>`;}).join('')}</tr>`).join('')}</tbody></table></div><p class="mut" style="margin-top:10px">Занятые часы показаны для примера. Обмен с программой клиники (например, MacDent) проверяем до договора.</p>`;}
  if(sec==='pats')h=hd('Пациенты','История обращений и согласие на сообщения')+`<div class="card tb"><table><thead><tr><th>Пациент</th><th>Телефон</th><th>Пришёл из</th><th>Последний статус</th><th>Сообщений</th><th>Согласие</th></tr></thead><tbody>${L.map(l=>`<tr><td><b>${esc(l.name)}</b></td><td>${esc(l.phone)}</td><td>${esc(l.source)}</td><td>${pill(l.status)}</td><td>${l.chat.length}</td><td>${l.status==='chat'?'написал сам':'есть'}</td></tr>`).join('')}</tbody></table></div>`;
  if(sec==='auto')h=hd('Автоматизация','Выключите правило или измените текст, и следующее сообщение в демо уйдёт уже по-новому',seg('pkgr',S.pkg,Object.entries(PK)))+`<div class="card" style="padding-top:4px">${RULES.map((r,i)=>{const no=LV[r[3]]>LV[S.pkg];return `<div class="rl"${i?'':' style="border:0"'}><div><b>${r[1]}</b> ${no?lvl(r[3]):''}<div class="mut">${r[2]}</div></div><button type="button" class="sw" data-a="rule" data-v="${r[0]}" data-k="r-${r[0]}" aria-pressed="${!!S.rules[r[0]]}" aria-label="${r[1]}"></button>${MD.TPL[r[0]]?`<details data-d="${r[0]}"${flow===r[0]?' open':''}><summary>Текст сообщения</summary><textarea rows="5" data-t="${r[0]}" data-k="t-${r[0]}" aria-label="Текст: ${r[1]}">${esc(S.tpl[r[0]]??MD.TPL[r[0]])}</textarea><p class="mut">В рабочей версии новый текст шаблона заново проверяет Meta.</p></details>`:''}</div>`;}).join('')}</div>`;
  if(sec==='prices')h=hd('Цены и услуги','Измените цену и откройте сайт: она уже обновилась, ИИ тоже отвечает по этому списку','<a class="btn p" href="#site">Открыть сайт</a>')+`<div class="card">${S.services.map((s,i)=>`<label class="fld" style="${i?'':'margin-top:0'}">${esc(s[0])}<input data-pr="${i}" data-k="p-${i}" value="${esc(s[2])}" placeholder="Цена после осмотра"></label>`).join('')}</div>`;
@@ -901,8 +900,8 @@ function play(){stop();auto=true;autoT=setInterval(()=>{if(MD.busy)return;const 
 function restart(pkg,sc){stop();bk=blank();MD.reset(pkg,sc);const s=MD.S.sc;ph=s==='ai'||s==='pain'?'wa':'site';lastChat='';draw();}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||!root||!root.contains(b))return;const a=b.dataset.a,v=b.dataset.v,id=+b.dataset.id,S=MD.S;
  if(a==='bk-day'){bk.day=+v;bk.slot=0;}else if(a==='bk-slot'){bk.slot=+v;bk.err='';if(!bk.day)bk.day=MD.at(+v,0,10);}else if(a==='bk-send'){if(!MD.busy)sendBk();return;}else if(a==='bk-new')bk=blank();
- else if(a==='ph')ph=v;else if(a==='sc')return restart((v==='ai'||v==='pain')?'pro':S.pkg==='start'&&(v==='move'||v==='cancel')?'standard':S.pkg,v);
- else if(a==='pkg')return restart(v,(v!=='pro'&&(S.sc==='ai'||S.sc==='pain'))?'normal':v==='start'&&(S.sc==='move'||S.sc==='cancel')?'normal':S.sc);
+ else if(a==='ph')ph=v;else if(a==='sc')return restart((v==='ai'||v==='pain')?'full':S.pkg,v);
+ else if(a==='pkg')return restart(v,(v!=='full'&&(S.sc==='ai'||S.sc==='pain'))?'normal':S.sc);
  else if(a==='reset')return restart();
  else if(a==='next'){if(MD.busy)return;const n=MD.nextStep();if(n)n.f();return;}
  else if(a==='auto'){auto?stop():play();}
@@ -998,7 +997,7 @@ return Component;})(),pricing:(function(){
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { pkg: 'standard', visits: 400, check: 40000, noshow: 10, reduce: 30, newp: 3 };
+    this.state = { pkg: 'full', visits: 400, check: 40000, noshow: 10, reduce: 30, newp: 3 };
   }
   fmt(n) { return Math.round(n).toLocaleString('ru-RU'); }
   data() {
@@ -1007,29 +1006,31 @@ class Component extends DCLogic {
       server: ['Сервер в Казахстане', 'Аренда по тарифу хостинга: 2 ядра, 4 ГБ памяти, диск 100 ГБ. Закон РК требует хранить данные пациентов на серверах в стране.'],
       backup: ['Резервные копии и мониторинг', 'Ежедневная копия базы и проверка, что сайт работает. При сбое ничего не теряется.'],
       domain: ['Домен .kz и SSL', 'Адрес сайта и защищённое соединение (замок в браузере), без него Google понижает сайт.'],
-      wa: ['Сообщения WhatsApp', 'Оплата Meta за каждое отправленное сообщение: уведомления администратору о заявках, а в «Стандарт» и «Про» ещё напоминания пациентам и просьбы об отзыве.'],
+      wa: ['Сообщения WhatsApp', 'Оплата Meta за каждое отправленное сообщение: уведомления администратору о заявках, напоминания пациентам и просьбы об отзыве.'],
       ai: ['ИИ-администратор', 'Отвечает пациентам в WhatsApp на вопросы о ценах и записи ночью и в выходные, сложное передаёт человеку. Оплата за использование API.'],
       support: ['Поддержка и правки', 'Наша работа: изменение цен и текстов, исправления, настройка и обновление сервера, контроль работы системы, помощь администратору.']
     };
     const m = (k, v) => ({ key: k, name: W[k][0], why: W[k][1], value: v, color: C[k] });
+    const base = [['Дизайн и разработка сайта', 230000, 'Главная, услуги, врачи, работы, отзывы, контакты'], ['Админ-панель', 120000, 'Заявки, статусы, правила автоматизации'], ['Подключение WhatsApp API', 50000, 'Номер клиники, шаблоны сообщений, одобрение Meta'], ['Тексты и наполнение', 60000, 'Страницы услуг под рекламу и поиск Google'], ['Юридические документы', 40000, 'Согласия, политика, проверка рекламных текстов']];
+    const cabs = [['Кабинеты и доступы', 130000, 'Главный врач, врачи и администратор: каждый видит только своё'], ['Журнал действий и отчёты', 50000, 'Кто, когда и что сделал; отчёты по врачам, услугам и источникам'], ['Расчёт зарплаты врачей', 40000, 'По схеме клиники, врач видит только свою'], ['Возврат пациентов', 30000, 'Список тех, кто давно не был, и приглашения в WhatsApp']];
     return {
-      start: {
-        name: 'Старт', tagline: 'Аккуратный сайт с ценами и онлайн-записью', oneTime: 300000, monthly: 25000,
-        features: ['Одностраничный сайт: услуги, цены, врачи, контакты', 'Онлайн-запись 24/7', 'Уведомления о заявках администратору в WhatsApp', 'Согласие на обработку данных', 'Хостинг в Казахстане'],
-        mon: [m('server', 9600), m('backup', 2000), m('domain', 1000), m('wa', 3000), m('support', 9400)],
-        one: [['Дизайн и вёрстка', 180000, 'Одна страница под бренд клиники, мобильная версия'], ['Форма записи и WhatsApp-уведомления', 50000, 'Каждая заявка сразу приходит администратору в WhatsApp'], ['Тексты и наполнение', 40000, 'Прайс, описания услуг, врачи'], ['Юридические документы', 30000, 'Политика конфиденциальности и согласие']]
-      },
-      standard: {
-        name: 'Стандарт', tagline: 'Сайт + автоматизация записи и отзывов', oneTime: 500000, monthly: 60000, recommended: true,
-        features: ['Всё из «Старт»', 'Многостраничный сайт + 5 страниц под услуги', 'Админ-панель заявок', 'Автоответ и напоминания в WhatsApp', 'Просьба об отзыве в 2ГИС', 'Отчёт: откуда приходят пациенты'],
+      site: {
+        name: 'Сайт + запись', tagline: 'Новые пациенты из интернета', oneTime: 500000, monthly: 60000,
+        features: ['Сайт клиники: услуги, цены, врачи, отзывы', 'Онлайн-запись: заявка сразу у администратора', 'Подтверждение и напоминания в WhatsApp за 24 и 2 часа', 'Перенос и отмена записи кнопкой', 'Просьба об отзыве в 2ГИС после визита', 'Вечерняя сводка главному врачу в WhatsApp'],
         mon: [m('server', 9600), m('backup', 3000), m('domain', 1000), m('wa', 14000), m('support', 32400)],
-        one: [['Дизайн и разработка сайта', 230000, 'Главная, услуги, врачи, работы, отзывы, контакты'], ['Админ-панель', 120000, 'Заявки, статусы, правила автоматизации, журнал'], ['Подключение WhatsApp API', 50000, 'Номер клиники, шаблоны сообщений, одобрение Meta'], ['Тексты и наполнение', 60000, 'Страницы услуг под рекламу и поиск Google'], ['Юридические документы', 40000, 'Согласия, политика, проверка рекламных текстов']]
+        one: base
       },
-      pro: {
-        name: 'Про', tagline: 'Полная автоматизация и ИИ-администратор', oneTime: 1000000, monthly: 100000,
-        features: ['Всё из «Стандарт»', 'Связка с расписанием врачей / МИС', 'ИИ-администратор отвечает 24/7', 'Приглашение на профосмотр через 6 мес', 'Аналитика рекламы', 'Приоритетная поддержка'],
+      cab: {
+        name: 'Сайт + кабинеты', tagline: 'Сайт и контроль над клиникой', oneTime: 750000, monthly: 80000,
+        features: ['Всё из «Сайт + запись»', 'Кабинеты главного врача, врачей и администратора', 'Журнал действий без удаления', 'Расчёт зарплаты врачей по схеме клиники', 'Возврат пациентов, которые давно не были', 'Отчёты по врачам, услугам и источникам'],
+        mon: [m('server', 9600), m('backup', 3000), m('domain', 1000), m('wa', 14000), m('support', 52400)],
+        one: base.concat(cabs)
+      },
+      full: {
+        name: 'Сайт + кабинеты + ИИ', tagline: 'Всё вместе и ответы пациентам 24/7', oneTime: 1000000, monthly: 100000, recommended: true,
+        features: ['Всё из «Сайт + кабинеты»', 'ИИ-администратор в WhatsApp и на сайте 24/7', 'Отвечает на казахском, русском и английском', 'Называет цены и записывает в свободное время', 'Переписка ИИ с пациентом видна администратору', 'Аналитика рекламы: стоимость пациента по каналу', 'Приоритетная поддержка'],
         mon: [m('server', 9600), m('backup', 3000), m('domain', 1000), m('wa', 14000), m('ai', 10000), m('support', 62400)],
-        one: [['Дизайн и разработка сайта', 230000, 'Как в «Стандарт»'], ['Админ-панель', 120000, 'Как в «Стандарт»'], ['Подключение WhatsApp API', 50000, 'Как в «Стандарт»'], ['Тексты и наполнение', 60000, 'Как в «Стандарт»'], ['Юридические документы', 40000, 'Как в «Стандарт»'], ['Связка с МИС', 250000, 'Онлайн-расписание врачей без двойного ввода'], ['ИИ-администратор', 200000, 'Настройка на прайсе и правилах клиники, подключение к WhatsApp'], ['Аналитика', 50000, 'Стоимость пациента по каждому каналу']]
+        one: base.concat(cabs, [['ИИ-администратор', 200000, 'Настройка на прайсе и правилах клиники, подключение к WhatsApp и сайту'], ['Аналитика рекламы', 50000, 'Стоимость пациента по каждому каналу']])
       }
     };
   }
@@ -1063,7 +1064,7 @@ class Component extends DCLogic {
       change: (e) => this.setState({ [key]: Number(e.target.value) })
     });
     return {
-      pkgs: ['start', 'standard', 'pro'].map(decorate),
+      pkgs: ['site', 'cab', 'full'].map(decorate),
       sel: { name: sel.name, monthlyLabel: this.fmt(sel.monthly), oneTimeLabel: this.fmt(sel.oneTime), firstYearLabel: this.fmt(sel.oneTime + sel.monthly * 12) },
       monthly, oneTime,
       sliders: [
